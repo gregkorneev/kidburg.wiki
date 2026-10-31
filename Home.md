@@ -12,6 +12,7 @@
 - Решения и история: [[Architecture Decisions]], [[Development Log]], [[Known Issues]]
 - Сеть и хранение: [[Networking]], [[World Streaming]], [[Database]], [[NPC and AI]]
 - Стиль и качество: [[Art Direction]], [[Testing]]
+- Локальный прототип новой станции: [[Florist Preview]]
 
 ## Запуск
 
