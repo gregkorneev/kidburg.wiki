@@ -34,3 +34,4 @@
 - [[GL-04-NPC-Interaction]]
 - [[GL-05-Universal-Task-Logic]]
 - [[GL-06-Integration-Requirements]]
+- [[GL-07-Learning-Outcomes]]
