@@ -2,18 +2,19 @@
 
 | Путь | Роль | Содержимое сейчас |
 |---|---|---|
-| `server/index.js` | 2 | Fastify, `/health`, раздача `dist/`, вызов `registerAgents`/`registerTasks`; экспорт `buildApp`, `startServer` |
-| `server/db/schema.sql` | 2 | схема SQLite (кода доступа ещё нет) |
-| `server/net/` | 2 | пусто (S1) |
-| `server/agents/index.js` | 3 | заглушка: `registerAgents`, `reply()` с эхо по словам |
-| `server/tasks/index.js` | 4 | заглушка `registerTasks` |
-| `client/main.js` | 1 | заглушка (строка в консоль) |
-| `client/ui/index.js` | 4 | заглушка `mountUI(api)` |
-| `shared/` | 2 | `constants.js`, `protocol.js`, `chunk-format.md`, `agent-api.md` |
-| `scripts/` | 2 | `start.mjs` (минимальный), `verify.mjs`, `wiki.mjs` |
-| `tests/` | 2 | тесты на `node:test` |
-| `.githooks/pre-push` | 2 | запускает `npm run verify` |
-| `docs/` | 2 | `PROJECT_CONTEXT.md`, `lead-spec.md`, `CONTRACT_CHANGES.md` |
-| `tools/*`, `content/`, `assets/` | 1–4 | пусто (`.gitkeep`) |
+| `server/index.js` | 2 | Fastify, `/health`, статика `dist/`, REST auth и игровой WebSocket |
+| `server/db/` | 2 | SQLite схема и DAL |
+| `server/net/` | 2 | WS-тикеты, протокол, позиции игроков, чанки и сохранение |
+| `server/agents/` | 3 | точка подключения игровых агентов |
+| `server/tasks/` | 4 | реестр задач; SG-06 handler в отдельной ветке, ещё не подключён к WebSocket |
+| `client/engine/` | 1 | Three.js-клиент, API, сеть, чанки, игроки и ввод |
+| `client/ui/` | 4 | регистрация/вход, восстановление сессии, выход и статус сети |
+| `client/stations/firefighter/` | 1 | сцена, UI, локальная логика задания и сетевой preview |
+| `client/index.html`, `client/firefighter-preview.html` | 1 | основная страница и отдельная preview-страница станции |
+| `shared/` | 2 | общие константы, протокол, формат чанков и API агентов |
+| `scripts/` | 2 | запуск, проверка, Wiki workflow |
+| `tools/fixtures/` | 2 | генератор фикстур мира |
+| `tests/` | 2 | тесты Node.js, запускаются `npm run verify` |
+| `docs/` | 2 | контекст проекта, lead spec и контракты |
 
-Точки входа: `npm start` → `scripts/start.mjs` → `server/index.js`. Скрипты: см. `package.json`; те, чьи файлы ещё не написаны (`check:offline`, `world:*`, `bots`, `agent-chat`), пока не работают. Владельцы папок: `.github/CODEOWNERS` (логины-заглушки `@role1..@role4`).
+Точки входа: `npm start` → `scripts/start.mjs` → `server/index.js`; `npm run build` собирает обе страницы в `dist/`, который раздаёт сервер. Для первого запуска сгенерируйте мир (`npm run world:fixtures`), соберите проект и запустите сервер; он печатает адреса localhost и LAN. Проверки: `npm run verify`. Другие scripts см. в `package.json` и [[Current Work]]. Владельцы папок: `.github/CODEOWNERS`.

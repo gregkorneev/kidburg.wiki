@@ -2,7 +2,7 @@
 
 Многопользовательская офлайн 3D-игра для профориентации школьников и студентов (Three.js, Node.js, локальная LLM). Один ноутбук — сервер, остальные — только браузер.
 
-**Состояние (2026-10-31):** S1 и S2 роли 2 влиты в `main` через [PR #11](https://github.com/gregkorneev/kidburg/pull/11) (merge `50bd4eaf`). Проверка на `main`: 61/61 тест, `/health` ok. Закрыты Issues #1–#5; в S3 остаются #6 (мосты) и #7 (боты и smoke/load). Реальные LAN/offline сценарии отдельно не проверялись. См. [[Current Work]], [[Roadmap]].
+**Состояние (2026-10-31):** серверные S1/S2 влиты через [PR #11](https://github.com/gregkorneev/kidburg/pull/11), клиентский MVP и сетевой preview пожарной части — через [PR #14](https://github.com/gregkorneev/kidburg/pull/14). `main` на `2324105`; `npm run build` успешен, `npm run verify` — 105/105 тестов и `/health` ok. Preview доступен по `/firefighter-preview.html`; второй физический компьютер ещё не проверяли. См. [[Current Work]], [[Roadmap]].
 
 ## Быстрые ссылки
 
@@ -17,9 +17,13 @@
 
 ```sh
 npm ci
-npm start               # http://localhost:3000, /health -> {"ok":true}
+npm run world:fixtures  # создать локальные фикстуры мира при первом запуске
+npm run build           # собрать основной клиент и пожарный preview
+npm start               # печатает localhost и адреса LAN; /health -> {"ok":true}
 npm run verify          # тесты + сервер на случайном порту + /health
 ```
+
+Для показа пожарной локации откройте `http://<адрес-сервера>:3000/firefighter-preview.html`. Каждому участнику нужен отдельный аккаунт. Прогресс задания пока хранится локально в браузере.
 
 ## Источники истины
 

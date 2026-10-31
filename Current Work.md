@@ -4,35 +4,37 @@
 
 | Роль | Координация | Статус |
 |---|---|---|
-| 2. Сервер и интеграция | Codex координирует и проверяет; Claude Code выполняет сложные задачи | S1 и S2 влиты в `main` через [PR #11](https://github.com/gregkorneev/kidburg/pull/11), merge `50bd4eaf`. Issues #1–#5 закрыты. Остаются #6 и #7 в `r2/server-integration`. |
-| 1. Клиент и 3D | Claude Code по промпту Codex; Codex проверил diff и проверки | MVP завершён в `r1/client-mvp` (`e38cbad`), [Issue #12 закрыт](https://github.com/gregkorneev/kidburg/issues/12). Ветка пока не влита в `main`; UI `client/ui` остаётся в зоне роли 4. |
-| Gameplay & World Logic | Issue #9, комплект MD-спецификаций | Владелец утвердил состав города (мэрия + пять станций); Issue #9 обновлён. Первая полнофункциональная станция, карта/координаты и обновление `docs/PROJECT_CONTEXT.md` остаются открытыми. |
-| Station Gameplay | Issue #10 назначен; разрешение тимлида на компоненты подтверждено автором запроса | SG-06: спецификация и изолированный SQLite task handler опубликованы в `station/gameplay` (`d25b513`). Серверные тесты и полный verify проходят. WebSocket dispatch, авторитетные мировые координаты объектов и проверка направления тушения требуют интеграции роли 2; локальный preview доступен на `/firefighter-preview.html`. |
-| Роли 1 и 4 | Issues/границы по назначению | Требуется координация с серверным API до интеграции. |
+| 2. Сервер и интеграция | Codex координирует; Claude Code выполняет сложные задачи | S1/S2 влиты через [PR #11](https://github.com/gregkorneev/kidburg/pull/11). #1–#5 закрыты; #6/#7 открыты в `r2/server-integration`. |
+| 1. Клиент и 3D | Реализация проверена и влита | MVP, вход/выход и сетевой preview пожарной локации влиты через [PR #14](https://github.com/gregkorneev/kidburg/pull/14), merge `2324105`. Issue #12 закрыт. Обе страницы собираются вместе; токен хранится в `sessionStorage`. |
+| Gameplay & World Logic | Issue #9, комплект GL-документов | Утверждён город (мэрия + пять станций); реализация города, первой станции и сквозные критерии остаются открытыми. |
+| Station Gameplay | Issue #10 | Пожарная часть утверждена как локация. Preview доступен в `main`; игровой прогресс локальный. SG-06 SQLite handler в `station/gameplay` ещё не подключён к WebSocket; Issue #10 открыт. |
+| Central City | Issue #13, ветка `r1/central-city` | Реализация центральной площади/города не интегрирована; Issue #13 открыт. |
 
 ## Состояние репозитория
 
-- `main` содержит S0, S1 и S2. S1 включает SQLite DAL, REST-авторизацию, одноразовые WS-тикеты и синхронизацию игроков; S2 — фикстуры мира, зеркало кеша чанков и сохранение позиций.
+- `main` на `2324105` содержит серверные S1/S2, клиентский MVP, авторизацию и страницу сетевого preview пожарной локации.
 - Проверка файлов мира до старта отклоняет отсутствующие или изменённые чанки, чтобы зеркало соответствовало реально доступному миру.
-- PR #11 слит merge-коммитом `50bd4eafaab141e7bef4095eb0b427ba9c76c7f3`; целевая роль2-ветка `r2/server-integration` сохраняется для оставшихся S3 задач.
-- Issues #1–#5 закрыты. Координационный #8 оставлен открытым; в нём отмечены выполненные задачи, а #6/#7 остаются незавершёнными.
+- PR #11 слит через merge `50bd4eaf`; PR #14 — через merge `2324105e`. Ветка `r2/server-integration` остаётся для #6/#7.
+- #1–#5 и #12 закрыты. #6, #7, #8, #9, #10 и #13 остаются открытыми.
 
 ## Проверки
 
-- `npm run verify` на `main`: 61/61 тест, `/health` ok.
+- `npm run build` на `main`: успешно; есть предупреждение Vite о чанке около 599 KB.
+- `npm run verify` на `main`: 105/105 тестов, `/health` ok.
 - `git diff --check` прошёл при ревью.
-- Реальные LAN-клиенты, отдельный офлайн-ноутбук и smoke/load для S3 ещё не проверялись.
+- localhost и LAN-IP проверены на одном компьютере. Подключение второго физического устройства и отдельный офлайн-компьютер ещё не проверялись.
 
 ## Открытые вопросы
 
 - `docs/lead-spec.md` и Issues по-разному группируют smoke-клиент относительно этапов. Фикстуры выполнены в #4; smoke/load остаётся в Issue #7.
-- `npm run build` и `npm run verify` проходят на ветке клиентского MVP; интеграция ветки в `main` ещё не выполнена.
+- Preview готов для первого показа; подключение второго физического устройства нужно проверить отдельно.
 - Следующие задачи роли 2: [#6 — WebSocket-мосты](https://github.com/gregkorneev/kidburg/issues/6) и [#7 — боты и smoke/load](https://github.com/gregkorneev/kidburg/issues/7).
-- Клиентская задача [#12 — 3D-клиент и сетевой цикл](https://github.com/gregkorneev/kidburg/issues/12) выполнена в `r1/client-mvp` и ждёт интеграции в `main`.
+- Клиентская задача [#12 — 3D-клиент и сетевой цикл](https://github.com/gregkorneev/kidburg/issues/12) закрыта после merge PR #14.
 
 ## GitHub Issues
 
 - Роль 2: [#8 — план S1–S3](https://github.com/gregkorneev/kidburg/issues/8); завершены [#1](https://github.com/gregkorneev/kidburg/issues/1)–[#5](https://github.com/gregkorneev/kidburg/issues/5), открыты [#6](https://github.com/gregkorneev/kidburg/issues/6) и [#7](https://github.com/gregkorneev/kidburg/issues/7). Общая ветка роли — `r2/server-integration`.
-- Клиент роли 1: [#12 — браузерный 3D-клиент](https://github.com/gregkorneev/kidburg/issues/12), отдельная ветка `r1/client-mvp`.
+- Клиент роли 1: [#12 — браузерный 3D-клиент](https://github.com/gregkorneev/kidburg/issues/12), закрыт; работа интегрирована в `main` через PR #14.
 - Gameplay & World Logic: [#9](https://github.com/gregkorneev/kidburg/issues/9), ветка `gameplay/world-logic`.
 - Station Gameplay: [#10](https://github.com/gregkorneev/kidburg/issues/10), ветка `station/gameplay`.
+- Центральный город: [#13](https://github.com/gregkorneev/kidburg/issues/13), ветка `r1/central-city`.
