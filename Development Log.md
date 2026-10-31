@@ -497,3 +497,16 @@
 - **Результат:** коммит `e9b93bb` опубликован обычным push в `origin/codex/station-ai-dialogue`. `main` не менялся, Issue #10 открыт.
 - **Коммит:** `e9b93bb` (`agents: prevent repeated NPC greetings and replies`).
 - **Следующие действия:** review изменений владельцами ролей 2/3/4, затем отдельное решение о merge ветки в `main`; проверить полный сценарий локации и диалог с LAN-клиента.
+# 2026-10-31 — порт художественного пожарного preview
+
+- **Задача:** обновить пожарное preview по последнему коммиту ветки `station/gameplay`.
+- **Цель:** открыть художественный просмотрщик персонажа и сцены в текущем проекте, сохранив игровой preview.
+- **Контекст:** `origin/station/gameplay` на `a80c8da` добавляет `art-preview.html`, `art-preview.js` и тест. Скрипт импортирует `createPerson` и `setPersonEquipment` из `scene.js`; текущий `main` не экспортировал эти функции. `npm run wiki:pull` сообщил `fatal: Cannot rebase onto multiple branches`, при этом клон Wiki на `master` был чистым и совпадал с `origin/master`.
+- **Реализация:** добавлены три файла художественного preview; `createPerson` экспортируется с прежним зелёным комплектом по умолчанию, добавлен переключатель экипировки для сравнения со старой моделью; страница добавлена во входы Vite как `/stations/firefighter/art-preview.html`. Игровой путь `/firefighter-preview.html` сохранён.
+- **Решения:** портированы только изменения, нужные для художественной страницы; ветка `station/gameplay` целиком не сливалась из-за более старой игровой основы.
+- **Изменённые компоненты:** `client/stations/firefighter/art-preview.html`, `art-preview.js`, `art-preview.test.js`, `scene.js`, `vite.config.js`.
+- **Проверки:** `npm run build` успешно, есть штатное предупреждение о чанке 583 KB; `npm run verify` — 282/282 и `/health` ok; `git diff --check` чистый; запущенный сервер вернул HTTP 200 для художественной и игровой страниц.
+- **Проблемы:** после порта не выполнялась визуальная проверка кнопок и сцены в браузере.
+- **Результат:** изменение закоммичено и отправлено обычным push в `origin/codex/firefighter-art-preview`; локальный сервер продолжает раздавать обе страницы.
+- **Коммит:** `4f22ef2` (`client: add firefighter art preview`).
+- **Следующие действия:** открыть художественный preview в браузере для визуальной проверки; включить ветку в `main` через PR/merge после review.
