@@ -30,3 +30,4 @@
 - [[GL-01-City-Structure]]
 - [[GL-02-Core-Loop]]
 - [[Gameplay-Decision-Request]]
+- [[GL-03-State-Model]]
