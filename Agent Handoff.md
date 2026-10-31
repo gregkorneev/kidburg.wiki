@@ -8,6 +8,8 @@
 
 **Персонаж пожарной станции, 2026-10-31:** `station/gameplay` на `db734cf`. Общая модель `createPerson` в `scene.js`, переключение одежды через `setPersonEquipment`, тест идентичности лица, волос и конечностей — `person.test.js`. Verify 80/80; обычный образ показан в браузере спереди и сзади. Сравнение с формой с тех же ракурсов и сбоку остаётся непроверенным после потери соединения с вкладкой.
 
+**ИИ-диалоги Маруси (Claude Code, 2026-10-31):** `codex/station-ai-dialogue` (`58345da`, не слита) = `codex/station-location-integration` (`7c77427`) + `origin/main` (`c51881d`) + ИИ-диалог. Запуск: `npm ci`, `npm run world:fixtures`, `npm run build`, `OLLAMA_MODEL=<имя из ollama list> npm start`. Где что: сценарий и кнопки — `client/stations/firefighter/chat-flow.js`; описание хода задания и `repeat` — `server/tasks/firefighter_station_v1.js` (`describe`, `describeState`); память — `server/agents/index.js` (`topics.dialogue`, `summary`/`toldCards` не трогаются); передача контекста — `context.situation` в `server/net/game.js`. Нужна проверка владельцев ролей 2/3/4 (правки в `server/net`, `server/agents`, `server/tasks`; запись в `docs/CONTRACT_CHANGES.md`). Не проверено: прохождение окон, рукава и манекена реальной мышью с этой веткой, второй компьютер.
+
 ## Текущая база
 
 `main` на `c51881d`, опубликован в `origin/main`. Включает вход по коду комнаты с автоподстановкой на серверном компьютере, сетевой клиент, SQLite-прогресс пожарной станции, backend-мост `npc_talk` и UI диалога NPC. Проверено: `npm run verify` — 209/209, `npm run build` успешно (Vite сообщает о крупном чанке), `git diff --check` чисто. В браузере на одном компьютере проверен полный диалог с Терапевтом и Ollama `Qwen3:latest`.
