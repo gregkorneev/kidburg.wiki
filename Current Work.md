@@ -29,6 +29,12 @@
 - S3: [#6 мосты агентов, задач и чата](https://github.com/gregkorneev/kidburg/issues/6), [#7 боты и сетевые smoke/load-проверки](https://github.com/gregkorneev/kidburg/issues/7).
 - Все 8 issues открыты; проверка выполнена через GitHub Issues API. Код в ветке ещё не начинался.
 
+## Предложенная роль Gameplay & World Logic
+
+- Координационный Issue: [#9 — игровая логика и структура города](https://github.com/gregkorneev/kidburg/issues/9), содержит все GL-01…GL-09 в одном Issue.
+- Отдельная ветка: `gameplay/world-logic`, создана от `main`; локальный worktree: `/Users/korneev/Desktop/city-gameplay`.
+- Роль из `CITY_GAMEPLAY_SYSTEMS_ROLE.md` пока имеет статус предложения. Issue ограничен проектированием и спецификациями; каталоги, исполнители и изменения кода/контрактов нужно согласовать.
+
 ## Блокеры
 
 - Чтобы создать GitHub Wiki-репозиторий, владелец должен сохранить первую страницу через веб-интерфейс GitHub. После этого нужно выполнить `npm run wiki:pull`, сверить объединение и опубликовать локальные записи через `npm run wiki:push`.
