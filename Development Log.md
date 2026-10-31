@@ -1,5 +1,19 @@
 # Development Log
 
+## 2026-10-31 — Интеграционная ветка: вход по коду + пожарная станция + мост npc_talk
+
+- **Задача:** совместить три несливаемые ветки, чтобы их можно было принять одним ревью.
+- **Цель:** `codex/lan-room-login` (`07678d9`), `codex/firefighter-db-progress` (`674229d`) и `r2/server-integration` (`2cfda7c`, мост `npc_talk`) работают вместе; в `main` ничего не сливается.
+- **Контекст:** все три ветки отходят от `main` `2324105` и правят `server/index.js`, `server/net/game.js`, тесты.
+- **Реализация:** новая ветка `codex/integrate-room-login-firefighter` от `codex/lan-room-login`; обычные merge (без rebase и force). Конфликты: `server/index.js` (порядок: комната → `registerAuthRoutes` с `isOnline` → `registerTasks` → `createGame` → `registerAgents`), `client/stations/firefighter/preview.js` (при выходе `sync.reset()` и текст про имя и код), `server/net/game.js` (4 места: `task_answer` и `npc_talk` обрабатываются оба, у соединения оба лимитера). `tests/firefighter.test.js` переведён на `POST /api/join` (раньше `/api/register`/`/api/login`) и ждёт освобождения имени после закрытия сокета: сервер снимает игрока с учёта чуть позже клиента, поэтому повторный вход сразу получал `name_taken`.
+- **Решения:** обработчик задания остаётся тем, что в `codex/firefighter-db-progress`; из `station/gameplay` ничего не переносилось (там появился ещё коммит `c59f1da` с «четырьмя окнами» в preview — он будет конфликтовать с `preview.js`/`scene.js` и требует отдельной сборки).
+- **Изменённые компоненты:** `server/index.js`, `server/net/game.js`, `client/stations/firefighter/preview.js`, `tests/firefighter.test.js`.
+- **Проверки:** `npm run verify` — 179/179, `/health` ok; `npm run build` успешно; `git diff --check` чисто. Вручную на одной машине: сервер напечатал код, `/api/join` с верным кодом вернул токен, с неверным — `bad_room`, `/firefighter-preview.html` отдаёт 200. Браузерный путь в объединённой сборке и диалог `npc_talk` с Ollama не перепроверялись.
+- **Проблемы:** слияние с `station/gameplay` (`c59f1da`) не делалось; два физических компьютера не проверялись.
+- **Результат:** ветка отправлена обычным push; в `main` не слита, Issues не закрывались.
+- **Коммит:** `8299960` (вход + станция), `59cdeaf` (merge `r2/server-integration`).
+- **Следующие действия:** ревью Codex; решить, сливать ли целиком одной веткой или по частям; отдельно решить судьбу `c59f1da`.
+
 ## 2026-10-31 — Прогресс пожарной станции в SQLite по WebSocket
 
 - **Задача:** сделать пожарную локацию первым сетевым сценарием: прогресс хранит и проверяет сервер, клиент получает `task_state`.

@@ -28,6 +28,12 @@
 - WebSocket не подключён: server/net/game.js оставляет task_answer необработанным. Точка app.taskHandlers.handle/getState и вопрос heading/world points отправлены владельцу роли 2 в [Issue #6, комментарий](https://github.com/gregkorneev/kidburg/issues/6#issuecomment-6543265588); ответа пока нет. Встроенный в main LAN preview от PR #14 остаётся работающим, прогресс станции пока локальный.
 
 
+## Handoff: интеграционная ветка
+
+- `codex/integrate-room-login-firefighter` (`8299960`, `59cdeaf`, не слита) = `codex/lan-room-login` + `codex/firefighter-db-progress` + `r2/server-integration` (`npc_talk`). Если принимать всё сразу — сливай её вместо трёх отдельных; отдельные ветки при этом остаются как есть. verify 179/179.
+- Не включено: `station/gameplay` `c59f1da` («четыре окна» в preview) — конфликтует с `preview.js`/`scene.js` и серверным заданием, нужна отдельная сборка.
+- Тесты, которым нужен вход, используют `join` из `tests/helpers.js`; после закрытия сокета имя освобождается чуть позже — повторный `join` ждёт.
+
 ## Handoff: прогресс пожарной станции в SQLite
 
 - Ветка `codex/firefighter-db-progress` (`68fcce5`, `674229d`; от `main` `2324105`, не слита). Закрывает вопросы выше про dispatch `task_answer`, `userId`, позицию и мировые точки: точки и преобразование — `client/stations/firefighter/layout.js`; обработчик — `server/tasks/firefighter_station_v1.js` (переписан под `main`, не копия `station/gameplay`; допуск взгляда 0,45 рад, пауза 120 мс, рукав ≤7 м от стойки); `server/net/game.js` вызывает `app.taskHandlers.handle(userId, taskId, payload, {position, yaw})` и шлёт `task_state` после `welcome`.
