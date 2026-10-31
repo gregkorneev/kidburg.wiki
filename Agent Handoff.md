@@ -26,6 +26,12 @@
 - WebSocket не подключён: server/net/game.js оставляет task_answer необработанным. Точка app.taskHandlers.handle/getState и вопрос heading/world points отправлены владельцу роли 2 в [Issue #6, комментарий](https://github.com/gregkorneev/kidburg/issues/6#issuecomment-6543265588); ответа пока нет. Встроенный в main LAN preview от PR #14 остаётся работающим, прогресс станции пока локальный.
 
 
+## Handoff: прогресс пожарной станции в SQLite
+
+- Ветка `codex/firefighter-db-progress` (`68fcce5`, `674229d`; от `main` `2324105`, не слита). Закрывает вопросы выше про dispatch `task_answer`, `userId`, позицию и мировые точки: точки и преобразование — `client/stations/firefighter/layout.js`; обработчик — `server/tasks/firefighter_station_v1.js` (переписан под `main`, не копия `station/gameplay`; допуск взгляда 0,45 рад, пауза 120 мс, рукав ≤7 м от стойки); `server/net/game.js` вызывает `app.taskHandlers.handle(userId, taskId, payload, {position, yaw})` и шлёт `task_state` после `welcome`.
+- Клиент больше не держит локальный автомат: `tasks.js` отправляет только `action` и ждёт подтверждения. Формат `task_state.state` — `docs/PROJECT_CONTEXT.md`.
+- Ограничение: `ry` из `pos` присылает клиент, повороты сервер не проверяет. При слиянии с `station/gameplay` взять оттуда только остальное содержимое; `server/tasks/index.js` и обработчик там устарели. Ветка конфликтует по `server/net/game.js` с мостом `npc_talk` (`r2/server-integration`) и входом по коду (`codex/lan-room-login`): правки в разных местах, но слияние потребует ручной сборки.
+
 ## Handoff: вход по коду комнаты
 
 - Ветка `codex/lan-room-login` (`07678d9`, не слита). Сервер печатает «Код комнаты: XXXX» (новый при каждом запуске); игрок вводит имя и код. `POST /api/join {name, room}` → токен → тикет → сокет. После слияния пароль не нужен.
