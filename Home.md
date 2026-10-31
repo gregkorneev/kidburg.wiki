@@ -2,7 +2,7 @@
 
 Многопользовательская офлайн 3D-игра для профориентации школьников и студентов (Three.js, Node.js, локальная LLM). Один ноутбук — сервер, остальные — только браузер.
 
-**Состояние (2026-10-31):** серверные S1/S2 влиты через [PR #11](https://github.com/gregkorneev/kidburg/pull/11), клиентский MVP и сетевой preview пожарной части — через [PR #14](https://github.com/gregkorneev/kidburg/pull/14). `main` на `2324105`; `npm run build` успешен, `npm run verify` — 105/105 тестов и `/health` ok. Preview доступен по `/firefighter-preview.html`; второй физический компьютер ещё не проверяли. См. [[Current Work]], [[Roadmap]].
+**Состояние (2026-10-31):** серверные S1/S2 влиты через [PR #11](https://github.com/gregkorneev/kidburg/pull/11), клиентский MVP и сетевой preview пожарной части — через [PR #14](https://github.com/gregkorneev/kidburg/pull/14). `main` на `2324105`; `npm run build` успешен, `npm run verify` — 105/105 тестов и `/health` ok. Preview доступен по `/firefighter-preview.html`; второй физический компьютер ещё не проверяли. Не слитая в `main` ветка `codex/agent-ui-integration` объединяет вход по коду комнаты, серверный прогресс пожарной станции, мост NPC → локальная Ollama и интерфейс разговора с NPC (verify 196/196; проверено в браузере на одном компьютере). См. [[Current Work]], [[Roadmap]].
 
 ## Быстрые ссылки
 

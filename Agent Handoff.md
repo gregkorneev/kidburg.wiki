@@ -8,6 +8,8 @@
 
 Обновлено: 2026-10-31 (Codex, оркестрация).
 
+**Интеграционная ветка с UI разговора (Claude Code, 2026-10-31):** `codex/agent-ui-integration` (`fcd4885`, не слита) = готовая интеграция `59cdeaf` (вход по коду + прогресс станции + мост `npc_talk`) + UI разговора. Запуск: `npm ci`, `npm run world:fixtures` (в мире появляется NPC `marusya`), `npm run build`, `OLLAMA_MODEL=<имя из ollama list> npm start`, ввести имя и код комнаты. Основной клиент: `E` у NPC. Preview: `E` у Маруси → «Поговорить свободно». Код: `client/ui/npc-chat-core.js` (логика, тесты в `client/ui/npc-chat-core.test.js`), `npc-chat.js` (DOM), `tests/agent-ui-flow.test.js` (весь путь на реальном сервере). Рабочая копия: `.claude/worktrees/agent-ui-integration` (основной каталог занят другой работой). `server/agents/` правил не роль 3 — нужна их проверка. Не проверено: второй физический компьютер, Chrome/Safari вне встроенного браузера, недоступная Ollama в браузере (только автотест).
+
 **Перед началом:** прочитай `AGENTS.md`, `CLAUDE.md`, `docs/PROJECT_CONTEXT.md`, `docs/lead-spec.md`, [[Wiki Workflow]] и [[Current Work]]. Проверь актуальность Wiki и состояние Git перед изменениями.
 
 **Текущая база:** `main` на merge-коммите PR #14 `2324105e7e8ce4ec6658e5994e3b26ef0e8831f0`. Включает серверные S1/S2 из PR #11, клиентский MVP, авторизацию и сетевой preview пожарной локации. `npm run build` успешно; `npm run verify` — 105/105 и `/health` ok. #1–#5 и #12 закрыты.
