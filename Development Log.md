@@ -594,3 +594,18 @@
 - **Результат:** коммит `c8090d6` опубликован в `origin/codex/marusya-fire-station-only`; активная сборка обновлена.
 - **Коммит:** `c8090d6` (`world: keep Marusya off central plaza`).
 - **Следующие действия:** проверить страницу города после жёсткого обновления и открыть пожарный preview, чтобы подтвердить NPC и AI-диалог там.
+
+
+# 2026-10-31 — интеграция веток в main с сохранением истории
+
+- **Задача:** объединить ветки `codex/exit-rooms-to-city`, `codex/firefighter-art-preview`, `codex/firefighter-db-progress`, `codex/lan-room-login`, `codex/marusya-fire-station-only`, `gameplay/world-logic` в `main`, сохранив историю и функциональность.
+- **Цель:** единый проверенный `main`, без squash и потери исходных коммитов.
+- **Контекст:** свежий fetch показал, что `codex/firefighter-db-progress`, `codex/lan-room-login` и `gameplay/world-logic` уже являются предками `origin/main`; `codex/exit-rooms-to-city` содержит `codex/firefighter-art-preview`; `codex/marusya-fire-station-only` содержит историю `r1/central-city`.
+- **Реализация:** на временной интеграционной ветке выполнены `--no-ff` merge `codex/exit-rooms-to-city` и `codex/marusya-fire-station-only`. Конфликтов не было. После проверки `main` fast-forward обновлён до интеграционной вершины. В `main` сохранены все шесть указанных веток и предшествующие коммиты центрального города.
+- **Решения:** Issues не закрывались. Генератор сохраняет Марусю в `world.json` для серверной проверки в пожарной локации, но не сериализует её в чанки центрального города. Внешний клиентский ChatGPT текстовый чат не относится к этой интеграции.
+- **Изменённые компоненты:** центральная площадь и префабы, генератор мира, выход из комнаты по `L`, художественный preview пожарного и связанные тесты.
+- **Проверки:** `npm run world:build` — 144 чанка; `npm run verify` — 316/316 и `/health` ok; `npm run build` успешно; `git diff --check` чистый. `npm run check:offline` не проходит, потому что в исходном `main` package script ссылается на отсутствующий `scripts/check-offline.mjs`; это не было внесено слияниями.
+- **Проблемы:** полный ручной проход станции и физический LAN-клиент не проверялись.
+- **Результат:** `main` на `6215a00`, опубликован в `origin/main`; две merge-точки `db0003a` и `6215a00`, история исходных веток сохранена.
+- **Коммит:** `6215a00` (`merge: add central city and keep Marusya at fire station`).
+- **Следующие действия:** приёмка центральной площади и выходов; отдельное решение по открытому Issue #13.
