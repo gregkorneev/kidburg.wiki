@@ -35,3 +35,4 @@
 - [[GL-05-Universal-Task-Logic]]
 - [[GL-06-Integration-Requirements]]
 - [[GL-07-Learning-Outcomes]]
+- [[GL-08-Acceptance-Tests]]
