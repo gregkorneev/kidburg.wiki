@@ -1,5 +1,19 @@
 # Development Log
 
+## 2026-10-31 — Аудит и настройка Claude Code (роль 2)
+
+- **Задача:** первоначальная настройка Claude Code и сверка общей памяти с кодом; продуктовые функции не реализовывались.
+- **Цель:** убедиться, что `CLAUDE.md`, `AGENTS.md` и Wiki согласованы с фактическим состоянием репозитория.
+- **Контекст:** прочитаны `AGENTS.md`, `CLAUDE.md`, `docs/PROJECT_CONTEXT.md`, `docs/lead-spec.md`, `docs/CONTRACT_CHANGES.md`, `shared/*` и страницы Wiki (Home, Current Work, Agent Handoff, Wiki Workflow, Architecture, Networking, Database, World Streaming, Testing, Known Issues, Roadmap).
+- **Реализация:** сверка Wiki с Git и кодом; расхождений в статусе не найдено (S0 готов, S1–S4 не начаты). `CLAUDE.md` содержит только `@AGENTS.md`. В персональной памяти Claude Code сохранён лишь указатель на `AGENTS.md` и Wiki.
+- **Решения:** новые страницы не создавались, существующие не удалялись.
+- **Изменённые компоненты:** только эта запись Wiki; код и контракты не менялись.
+- **Проверки:** `git status` чист, `main` = `origin/main` = `30c55d3`, тег `cp0-skeleton`; `npm run verify` — 10/10 тестов, `/health` ok. Отсутствуют `scripts/check-offline.mjs` и `client/index.html`. `git ls-remote` для `kidburg.wiki.git`: «Repository not found».
+- **Проблемы:** удалённая Wiki не создана на GitHub, запись не опубликована.
+- **Результат:** контекст подтверждён; блокеров для S1 нет.
+- **Коммит:** отдельного коммита основного репозитория нет.
+- **Следующие действия:** владелец создаёт первую страницу Wiki на GitHub; затем `npm run wiki:pull` и `npm run wiki:push`. Далее S1 по заданию Codex.
+
 ## 2026-10-31 — Автономные коммиты и push
 
 - **Задача:** учесть разрешение владельца выполнять коммиты и отправку изменений самостоятельно.
