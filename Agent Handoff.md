@@ -1,5 +1,7 @@
 # Agent Handoff
 
+**Превью пожарного, 2026-10-31:** `station/gameplay` на `c59f1da`. Четыре окна и их локальное состояние находятся в `client/stations/firefighter/preview-state.js`; исходный `state.js`, импортируемый сервером, сохранён. Струя и наведение находятся в `scene.js`. Verify 76/76; страница Vite открылась, но полный проход в браузере не подтверждён. В этой ветке `npm run build` падает из-за отсутствующего `client/index.html`; интеграция с main и повторная проверка необходимы.
+
 Обновлено: 2026-10-31 (Codex, оркестрация).
 
 **Перед началом:** прочитай `AGENTS.md`, `CLAUDE.md`, `docs/PROJECT_CONTEXT.md`, `docs/lead-spec.md`, [[Wiki Workflow]] и [[Current Work]]. Проверь актуальность Wiki и состояние Git перед изменениями.
