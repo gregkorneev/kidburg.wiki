@@ -16,11 +16,12 @@
 
 ## Handoff SG-06 — станция «Пожарный»
 
-- Спецификация: `content/firefighter/FIREFIGHTER_STATION.md`. Серверный адаптер и тесты: `server/tasks/firefighter_station_v1.js` и `server/tasks/firefighter_station_v1.test.js`.
-- Обработчик повторно использует чистый автомат из клиентского `state.js`, вызывает SQLite `getTaskProgress` / `saveTaskProgress`, игнорирует клиентские `state`, `done`, `progress` и координаты.
-- Позиция игрока и точки интеракций обязательны отдельными аргументами доверенного серверного контекста. Мировые координаты не определены; без них действие отклоняется.
-- Не подключено к WebSocket: `server/net/game.js` оставляет `task_answer` необработанным. Согласовать с владельцем роли 2 сигнатуру вызова обработчика с `conn.player.id` и `conn.player.{x,y,z}`, выдачу `task_state`, точки объектов/радиусы и безопасную валидацию попаданий.
-- Проверки исходного SG-06: станционные и клиентские unit-тесты 12/12, `npm run verify` 73/73. Теперь `client/index.html` добавлен и обе страницы входят в общий Vite build; station handler всё ещё не подключён к WebSocket.
+- Спецификация: `content/firefighter/FIREFIGHTER_STATION.md`. Реализация и тесты: server/tasks/firefighter_station_v1.js, server/tasks/firefighter_station_v1.test.js, server/tasks/index.js, server/tasks/index.test.js.
+- registerTasks(app,ctx) регистрирует app.taskHandlers.handle/getState; dispatcher вызывает SQLite DAL, принимает авторизованный userId, payload и отдельный serverContext. Из payload читается только action.
+- getState и action resume восстанавливают состояние из SQLite; прогресс двух игроков изолирован. Клиентские state/done/progress/coords не принимаются.
+- fire_hit требует близости к hose point, направления на target в пределах 0.35 rad и cooldown 160 ms. conn.player.ry пока приходит из клиентского pos и не валидируется по скорости поворота.
+- Коммит 9075587c14dcc2c415b1a48d62e94bca453bae88 опубликован в station/gameplay; npm run verify — 75/75, целевые тесты — 14/14; preview HTTP 200.
+- WebSocket не подключён: server/net/game.js оставляет task_answer необработанным. Точка app.taskHandlers.handle/getState и вопрос heading/world points отправлены владельцу роли 2 в [Issue #6, комментарий](https://github.com/gregkorneev/kidburg/issues/6#issuecomment-6543265588); ответа пока нет. Встроенный в main LAN preview от PR #14 остаётся работающим, прогресс станции пока локальный.
 
 
 ## Handoff клиента и LAN preview

@@ -7,7 +7,7 @@
 | 2. Сервер и интеграция | Codex координирует; Claude Code выполняет сложные задачи | S1/S2 влиты через [PR #11](https://github.com/gregkorneev/kidburg/pull/11). #1–#5 закрыты; #6/#7 открыты в `r2/server-integration`. |
 | 1. Клиент и 3D | Реализация проверена и влита | MVP, вход/выход и сетевой preview пожарной локации влиты через [PR #14](https://github.com/gregkorneev/kidburg/pull/14), merge `2324105`. Issue #12 закрыт. Обе страницы собираются вместе; токен хранится в `sessionStorage`. |
 | Gameplay & World Logic | Issue #9, комплект GL-документов | Утверждён город (мэрия + пять станций); реализация города, первой станции и сквозные критерии остаются открытыми. |
-| Station Gameplay | Issue #10 | Пожарная часть утверждена как локация. Preview доступен в `main`; игровой прогресс локальный. SG-06 SQLite handler в `station/gameplay` ещё не подключён к WebSocket; Issue #10 открыт. |
+| Station Gameplay | Issue #10 назначен; разрешение тимлида на компоненты подтверждено автором запроса | SG-06: handler зарегистрирован через `server/tasks/index.js`, SQLite-restore и проверки `fire_hit` опубликованы в `station/gameplay` (`9075587`). Verify 75/75. WebSocket dispatch, heading и мировые точки ждут роли 2; preview в `main` доступен по `/firefighter-preview.html`. |
 | Central City | Issue #13, ветка `r1/central-city` | Реализация центральной площади/города не интегрирована; Issue #13 открыт. |
 
 ## Состояние репозитория
