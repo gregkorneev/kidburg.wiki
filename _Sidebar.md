@@ -25,3 +25,8 @@
 - [[Known Issues]]
 - [[Agent Handoff]]
 - [[Wiki Workflow]]
+
+**Игровая логика**
+- [[GL-01-City-Structure]]
+- [[GL-02-Core-Loop]]
+- [[Gameplay-Decision-Request]]
