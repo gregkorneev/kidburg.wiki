@@ -5,6 +5,7 @@
 | Роль | Координация | Статус |
 |---|---|---|
 | 2. Сервер и интеграция | Codex координирует и проверяет; Claude Code выполняет сложные задачи | S1 и S2 влиты в `main` через [PR #11](https://github.com/gregkorneev/kidburg/pull/11), merge `50bd4eaf`. Issues #1–#5 закрыты. Остаются #6 и #7 в `r2/server-integration`. |
+| 1. Клиент и 3D | Claude Code по промпту Codex | Открыт [Issue #12](https://github.com/gregkorneev/kidburg/issues/12): браузерный 3D/runtime и сетевой цикл. Отдельная ветка `r1/client-mvp` создана от `main`; UI `client/ui` остаётся в зоне роли 4. |
 | Gameplay & World Logic | Issue #9, предложение роли на согласование | Отдельная ветка `gameplay/world-logic`; границы роли и работа ожидают согласования. |
 | Station Gameplay | Issue #10, предложение роли на согласование | Отдельная ветка `station/gameplay`; пожарная станция не утверждена как MVP. |
 | Роли 1 и 4 | Issues/границы по назначению | Требуется координация с серверным API до интеграции. |
@@ -27,9 +28,11 @@
 - `docs/lead-spec.md` и Issues по-разному группируют smoke-клиент относительно этапов. Фикстуры выполнены в #4; smoke/load остаётся в Issue #7.
 - Production build и клиентская интеграция требуют отдельной проверки; `client/index.html` отсутствует.
 - Следующие задачи роли 2: [#6 — WebSocket-мосты](https://github.com/gregkorneev/kidburg/issues/6) и [#7 — боты и smoke/load](https://github.com/gregkorneev/kidburg/issues/7).
+- Задача клиентской роли 1: [#12 — 3D-клиент и сетевой цикл](https://github.com/gregkorneev/kidburg/issues/12), ветка `r1/client-mvp`.
 
 ## GitHub Issues
 
 - Роль 2: [#8 — план S1–S3](https://github.com/gregkorneev/kidburg/issues/8); завершены [#1](https://github.com/gregkorneev/kidburg/issues/1)–[#5](https://github.com/gregkorneev/kidburg/issues/5), открыты [#6](https://github.com/gregkorneev/kidburg/issues/6) и [#7](https://github.com/gregkorneev/kidburg/issues/7). Общая ветка роли — `r2/server-integration`.
+- Клиент роли 1: [#12 — браузерный 3D-клиент](https://github.com/gregkorneev/kidburg/issues/12), отдельная ветка `r1/client-mvp`.
 - Gameplay & World Logic: [#9](https://github.com/gregkorneev/kidburg/issues/9), ветка `gameplay/world-logic`.
 - Station Gameplay: [#10](https://github.com/gregkorneev/kidburg/issues/10), ветка `station/gameplay`.
