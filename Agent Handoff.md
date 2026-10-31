@@ -10,11 +10,11 @@
 
 **Персонаж пожарной станции, 2026-10-31:** `station/gameplay` на `db734cf`. Общая модель `createPerson` в `scene.js`, переключение одежды через `setPersonEquipment`, тест идентичности лица, волос и конечностей — `person.test.js`. Verify 80/80; обычный образ показан в браузере спереди и сзади. Сравнение с формой с тех же ракурсов и сбоку остаётся непроверенным после потери соединения с вкладкой.
 
-**ИИ-диалоги Маруси (2026-10-31):** `codex/station-ai-dialogue` (`e9b93bb`, не слита) = `codex/station-location-integration` (`7c77427`) + `origin/main` (`c51881d`) + ИИ-диалог и repeat-guard. Запуск: `npm ci`, `npm run world:fixtures`, `npm run build`, `OLLAMA_MODEL=<имя из ollama list> npm start`. Где что: сценарий и кнопки — `client/stations/firefighter/chat-flow.js`; описание хода задания и `repeat` — `server/tasks/firefighter_station_v1.js` (`describe`, `describeState`); память — `server/agents/index.js` (`topics.dialogue`, `summary`/`toldCards` не трогаются); передача контекста — `context.situation` в `server/net/game.js`. Изменения затрагивают `server/net`, `server/agents`, `server/tasks` и требуют review владельцев ролей 2/3/4. Повторы проверены fake-Ollama unit/integration tests и ручным Qwen-сценарием первой встречи, повторного открытия и перехода этапа. Не проверено: прохождение окон, рукава и манекена реальной мышью на этой ветке, второй физический компьютер.
+**ИИ-диалоги Маруси (2026-10-31):** `e9b93bb` уже опубликован в `main` fast-forward-слиянием; в нём обновлённая станция, AI-диалог с контекстом серверного задания, память и repeat-guard. Запуск: `npm ci`, `npm run world:fixtures`, `npm run build`, `OLLAMA_MODEL=<имя из ollama list> npm start`. Где что: сценарий и кнопки — `client/stations/firefighter/chat-flow.js`; описание хода задания и `repeat` — `server/tasks/firefighter_station_v1.js` (`describe`, `describeState`); память — `server/agents/index.js` (`topics.dialogue`, `summary`/`toldCards` не трогаются); передача контекста — `context.situation` в `server/net/game.js`. Технический review перед слиянием выполнен Codex. `.github/CODEOWNERS` содержит заглушки `@role1`–`@role4`, поэтому реальные владельцы в GitHub не назначены. Повторы проверены fake-Ollama unit/integration tests и ручным Qwen-сценарием первой встречи, повторного открытия и перехода этапа. Не проверено: прохождение окон, рукава и манекена реальной мышью на этой ветке, второй физический компьютер.
 
 ## Текущая база
 
-`main` на `c51881d`, опубликован в `origin/main`. Включает вход по коду комнаты с автоподстановкой на серверном компьютере, сетевой клиент, SQLite-прогресс пожарной станции, backend-мост `npc_talk` и UI диалога NPC. Проверено: `npm run verify` — 209/209, `npm run build` успешно (Vite сообщает о крупном чанке), `git diff --check` чисто. В браузере на одном компьютере проверен полный диалог с Терапевтом и Ollama `Qwen3:latest`.
+`main` на `e9b93bb`, опубликован в `origin/main`. Включает вход по коду, сетевой клиент, SQLite-прогресс обновлённой пожарной станции, backend `npc_talk`, UI диалога и повтор смены. Проверено: `npm run verify` — 281/281, `/health` ok, `npm run build` успешно (Vite сообщает о чанке 611.64 kB), `git diff --check` чисто. На одном компьютере с `Qwen3:latest` проверены первая встреча, повторный подход и новый этап; второй компьютер и полный проход станции не проверены.
 
 Перед началом работы прочитай `AGENTS.md`, `CLAUDE.md`, `docs/PROJECT_CONTEXT.md`, `docs/lead-spec.md`, [[Wiki Workflow]], [[Current Work]] и страницы своей подсистемы. Проверь актуальность Wiki и состояние Git.
 
@@ -33,13 +33,13 @@ OLLAMA_MODEL=Qwen3:latest npm start
 
 - Backend `npc_talk` находится в `main`: проверяет личность, радиус NPC, лимиты и потоково передаёт ответ Ollama.
 - Для ответов задай `OLLAMA_MODEL` и используй модель, загруженную локально в Ollama. Не направляй игровые запросы в облако.
-- Клиентский UI слит в `main` (`c51881d`). Вход по коду и диалог работают вместе. Общий чат игроков не реализован и остаётся отдельной частью Issue #6.
+- Клиентский UI и диалог Маруси находятся в `main` (`e9b93bb`). Общий чат игроков не реализован и остаётся отдельной частью Issue #6.
 
 ## Прогресс станции
 
 - Пожарное задание хранится в SQLite по авторизованному userId; клиент посылает только намерение, сервер подтверждает `task_state`.
-- Окна, шланг, экипировка и катушка из `station/gameplay` (`c59f1da`, `0f6573b`, `1b99451`) интегрированы в ветке `codex/station-location-integration` (`7c77427`, от `f2a3fc4`), в `main` не слиты. Локальный `preview-state.js` не переносился: состояние окон — `windows: [h0..h3]` (попадания 0..12 по окну) в `task_state` и `task_progress`; действие `window_hit` с `payload.index` 0..3; сервер проверяет индекс, позицию, зону безопасности, взгляд на заявленное окно и частоту. Записи старого формата (`fireHits`) мигрируются при чтении (`restoreState`). Подробности и ограничения: `content/firefighter/FIREFIGHTER_STATION.md`, [[Development Log]].
-- Перед слиянием с `main` (`c51881d`) разреши конфликт в `client/stations/firefighter/preview.js` (диалог NPC и механика окон); `db734cf` (образ персонажа в `scene.js`) в интеграцию не входил.
+- Четыре окна, шланг, экипировка и катушка с серверным состоянием интегрированы в `main` (`e9b93bb`). Локальный `preview-state.js` не переносился: состояние окон — `windows: [h0..h3]` (попадания 0..12 по окну) в `task_state` и `task_progress`; действие `window_hit` с `payload.index` 0..3; сервер проверяет индекс, позицию, зону безопасности, взгляд на заявленное окно и частоту. Записи старого формата (`fireHits`) мигрируются при чтении (`restoreState`). Подробности и ограничения: `content/firefighter/FIREFIGHTER_STATION.md`, [[Development Log]].
+- Художественный образ персонажа из `station/gameplay` (`db734cf`) в игру не интегрирован.
 - Issue #10 остаётся открытым до сквозного прохождения и проверки критериев.
 
 ## Текущие Issues
