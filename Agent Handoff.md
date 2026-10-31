@@ -24,6 +24,12 @@
 - WebSocket не подключён: server/net/game.js оставляет task_answer необработанным. Точка app.taskHandlers.handle/getState и вопрос heading/world points отправлены владельцу роли 2 в [Issue #6, комментарий](https://github.com/gregkorneev/kidburg/issues/6#issuecomment-6543265588); ответа пока нет. Встроенный в main LAN preview от PR #14 остаётся работающим, прогресс станции пока локальный.
 
 
+## Handoff: вход по коду комнаты
+
+- Ветка `codex/lan-room-login` (`07678d9`, не слита). Сервер печатает «Код комнаты: XXXX» (новый при каждом запуске); игрок вводит имя и код. `POST /api/join {name, room}` → токен → тикет → сокет. После слияния пароль не нужен.
+- `/api/register` и `/api/login` выключены флагом `passwordAuth` (по умолчанию выключен). Сессии очищаются при старте сервера (`db.clearSessions`).
+- Фраза ниже «у каждого игрока должен быть отдельный аккаунт» после слияния этой ветки читается как «у каждого игрока своё имя».
+
 ## Handoff клиента и LAN preview
 
 - PR #14: https://github.com/gregkorneev/kidburg/pull/14, влит в `main` (`2324105`). Preview: `client/firefighter-preview.html`; сетевой адаптер: `client/stations/firefighter/network.js`; сборка раздаётся сервером из `dist/`.
