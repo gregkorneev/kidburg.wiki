@@ -2,42 +2,36 @@
 
 Обновлено: 2026-10-31.
 
-| Роль | Участник | Занято | Статус |
-|---|---|---|---|
-| 2. Сервер и интеграция | Codex — оркестратор; Claude Code подключается к сложным задачам | общая Wiki и проверка S0 | S0 завершён; следующий этап роли 2 — S1 |
-| 1, 3, 4 | неизвестно | точки подключения — заглушки (`client/main.js`, `client/ui/index.js`, `server/agents/index.js`, `server/tasks/index.js`) | активности этих ролей в локальном коде пока не видно |
+| Роль | Координация | Статус |
+|---|---|---|
+| 2. Сервер и интеграция | Codex координирует и проверяет; Claude Code выполняет сложные задачи | S1 реализован в отдельной ветке `r2/s1-codex-session`, коммиты опубликованы. Не влито в `r2/server-integration` или `main`. |
+| Gameplay & World Logic | Issue #9, предложение роли на согласование | Отдельная ветка `gameplay/world-logic`; спецификация ожидает работы и согласования границ. |
+| Station Gameplay | Issue #10, предложение роли на согласование | Отдельная ветка `station/gameplay`; пожарная станция не утверждена как MVP. |
+| Роли 1 и 4 | Issues/границы по назначению | Требуется координация с серверным API до интеграции. |
 
 ## Состояние репозитория
 
-- Локальная ветка `main` на коммите `30c55d3` (`docs: enable autonomous commits and pushes`), синхронизирована с `origin/main`. Коммиты `184369b` и `2e7bc42` добавили команды Wiki и правила публикации.
-- Тег `cp0-skeleton` указывает на завершённый S0-каркас (`450941a`).
-- GitHub-репозиторий содержит опубликованную ветку `main`; основной код и инструкции синхронизированы.
-- Ветки Wiki содержат локальные коммиты `d071b42`, `92c68cb`, `572b529`; удалённая Wiki пока недоступна и локальные записи не опубликованы.
+- `main` содержит каркас S0. Изменения S1 находятся в ветке `r2/s1-codex-session`; последний проверенный коммит — `b218cc0`.
+- Коммит `a26d718` добавил SQLite DAL, REST-авторизацию, одноразовые WS-тикеты и синхронизацию игроков. Коммит `b218cc0` исправил отклонение слишком длинного пароля и включил Y в проверку скорости.
+- Ветка `r2/server-integration` остаётся целевой веткой роли 2; S1 ещё надо интегрировать туда после согласования способа переноса.
+- Issues #1–#8 описывают роли 2 и этапы S1–S3. Issues #9 и #10 содержат предложения двух дополнительных ролей.
 
-## Проверки 2026-10-31
+## Проверки
 
-- `npm run verify`: успешно, 10 тестов; сервер запустился на случайном порту, `/health` ответил ожидаемым JSON.
-- `npm run check:offline`: не запускается — отсутствует `scripts/check-offline.mjs` (это пункт плана S4).
-- `git diff --check`: ошибок форматирования нет.
+- `npm run verify`: 44/44 теста; сервер поднялся на случайном порту, `/health` ответил успешно.
+- `git diff --check`: прошёл.
+- Реальные LAN-клиенты и офлайн-режим на отдельном ноутбуке ещё не проверялись.
 
-## План GitHub Issues для роли 2
+## Открытые вопросы
 
-- Рабочая ветка: `r2/server-integration`, создана от `main`.
-- Координационный issue: [#8 — план S1–S3](https://github.com/gregkorneev/kidburg/issues/8).
-- S1: [#1 SQLite DAL](https://github.com/gregkorneev/kidburg/issues/1), [#2 авторизация и тикеты](https://github.com/gregkorneev/kidburg/issues/2), [#3 WebSocket и игроки](https://github.com/gregkorneev/kidburg/issues/3).
-- S2: [#4 фикстуры и зеркало кеша](https://github.com/gregkorneev/kidburg/issues/4), [#5 сохранение позиции](https://github.com/gregkorneev/kidburg/issues/5).
-- S3: [#6 мосты агентов, задач и чата](https://github.com/gregkorneev/kidburg/issues/6), [#7 боты и сетевые smoke/load-проверки](https://github.com/gregkorneev/kidburg/issues/7).
-- Все 8 issues открыты; проверка выполнена через GitHub Issues API. Код в ветке ещё не начинался.
+- В `docs/lead-spec.md` фикстуры мира и `scripts/ws-smoke.mjs` указаны в S1, а Issues #4 и #7 относят связанные задачи к S2/S3. До тегирования `cp1-hello` нужно согласовать, какой план является источником объёма.
+- S1 пока не интегрирован в `r2/server-integration` и `main`; проверки не подтверждают его работу в финальной сборке.
+- `client/index.html` отсутствует; production build и разработческий клиент ещё не готовы.
 
-## Предложенная роль Gameplay & World Logic
+## GitHub Issues
 
-- Координационный Issue: [#9 — игровая логика и структура города](https://github.com/gregkorneev/kidburg/issues/9), содержит все GL-01…GL-09 в одном Issue.
-- Отдельная ветка: `gameplay/world-logic`, создана от `main`; локальный worktree: `/Users/korneev/Desktop/city-gameplay`.
-- Роль из `CITY_GAMEPLAY_SYSTEMS_ROLE.md` пока имеет статус предложения. Issue ограничен проектированием и спецификациями; каталоги, исполнители и изменения кода/контрактов нужно согласовать.
+- Роль 2: [#8 — план S1–S3](https://github.com/gregkorneev/kidburg/issues/8); подзадачи [#1](https://github.com/gregkorneev/kidburg/issues/1)–[#7](https://github.com/gregkorneev/kidburg/issues/7). Целевая общая ветка — `r2/server-integration`.
+- Gameplay & World Logic: [#9](https://github.com/gregkorneev/kidburg/issues/9), ветка `gameplay/world-logic`.
+- Station Gameplay: [#10](https://github.com/gregkorneev/kidburg/issues/10), ветка `station/gameplay`.
 
-## Блокеры
-
-- Чтобы создать GitHub Wiki-репозиторий, владелец должен сохранить первую страницу через веб-интерфейс GitHub. После этого нужно выполнить `npm run wiki:pull`, сверить объединение и опубликовать локальные записи через `npm run wiki:push`.
-- `client/index.html` не создан: `npm run build` и `npm run dev` ещё не проверены и, согласно текущей структуре, не готовы.
-
-S1–S4 — планы спецификации; их реализацию не следует считать готовой.
+S1–S4 не следует считать полностью завершёнными, пока работа не интегрирована и критерии этапа не согласованы.
