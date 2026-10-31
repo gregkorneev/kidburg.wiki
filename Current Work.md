@@ -7,7 +7,7 @@
 | 2. Сервер и интеграция | Codex координирует и проверяет; Claude Code выполняет сложные задачи | S1 и S2 влиты в `main` через [PR #11](https://github.com/gregkorneev/kidburg/pull/11), merge `50bd4eaf`. Issues #1–#5 закрыты. Остаются #6 и #7 в `r2/server-integration`. |
 | 1. Клиент и 3D | Claude Code по промпту Codex; Codex проверил diff и проверки | MVP завершён в `r1/client-mvp` (`e38cbad`), [Issue #12 закрыт](https://github.com/gregkorneev/kidburg/issues/12). Ветка пока не влита в `main`; UI `client/ui` остаётся в зоне роли 4. |
 | Gameplay & World Logic | Issue #9, предложение роли на согласование | Отдельная ветка `gameplay/world-logic`; границы роли и работа ожидают согласования. |
-| Station Gameplay | Issue #10, предложение роли на согласование | Отдельная ветка `station/gameplay`; пожарная станция не утверждена как MVP. |
+| Station Gameplay | Issue #10, предложение роли на согласование | В `station/gameplay` опубликован preview пожарной станции (`a818007`). Это локальный прототип, не интегрирован в основной клиент; выбор станции и владение файлами ещё требуют решения тимлида. |
 | Роли 1 и 4 | Issues/границы по назначению | Требуется координация с серверным API до интеграции. |
 
 ## Состояние репозитория
