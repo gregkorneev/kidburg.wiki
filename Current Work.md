@@ -20,6 +20,15 @@
 - `npm run check:offline`: не запускается — отсутствует `scripts/check-offline.mjs` (это пункт плана S4).
 - `git diff --check`: ошибок форматирования нет.
 
+## План GitHub Issues для роли 2
+
+- Рабочая ветка: `r2/server-integration`, создана от `main`.
+- Координационный issue: [#8 — план S1–S3](https://github.com/gregkorneev/kidburg/issues/8).
+- S1: [#1 SQLite DAL](https://github.com/gregkorneev/kidburg/issues/1), [#2 авторизация и тикеты](https://github.com/gregkorneev/kidburg/issues/2), [#3 WebSocket и игроки](https://github.com/gregkorneev/kidburg/issues/3).
+- S2: [#4 фикстуры и зеркало кеша](https://github.com/gregkorneev/kidburg/issues/4), [#5 сохранение позиции](https://github.com/gregkorneev/kidburg/issues/5).
+- S3: [#6 мосты агентов, задач и чата](https://github.com/gregkorneev/kidburg/issues/6), [#7 боты и сетевые smoke/load-проверки](https://github.com/gregkorneev/kidburg/issues/7).
+- Все 8 issues открыты; проверка выполнена через GitHub Issues API. Код в ветке ещё не начинался.
+
 ## Блокеры
 
 - Чтобы создать GitHub Wiki-репозиторий, владелец должен сохранить первую страницу через веб-интерфейс GitHub. После этого нужно выполнить `npm run wiki:pull`, сверить объединение и опубликовать локальные записи через `npm run wiki:push`.
