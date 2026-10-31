@@ -1,6 +1,6 @@
 # Недавнее обновление
 
-- `codex/auth-hardening` от `main` (`11f7033`) переводит парольные хеши на Argon2id + `AUTH_PEPPER`, обновляет legacy scrypt-хеш после успешной авторизации, меняет хранение session token digest на HMAC-SHA-256 и ограничивает `/api/login`/`/api/register` существующим IP-лимитером.
+- `main` на `89c8d39` переводит парольные хеши на Argon2id + `AUTH_PEPPER`, обновляет legacy scrypt-хеш после успешной авторизации, меняет хранение session token digest на HMAC-SHA-256 и ограничивает `/api/login`/`/api/register` существующим IP-лимитером.
 - Проверки: `npm run verify` — 353/353 и `/health` ok; `npm run build` успешен с предупреждением о крупном чанке; `git diff --check` чистый. Не публиковать `AUTH_PEPPER` или `AUTH_SESSION_SECRET`; см. [[Networking]] и `docs/AUTHENTICATION.md`.
 
 # Agent Handoff
