@@ -4,34 +4,32 @@
 
 | Роль | Координация | Статус |
 |---|---|---|
-| 2. Сервер и интеграция | Codex координирует и проверяет; Claude Code выполняет сложные задачи | S1 интегрирован и опубликован в `r2/server-integration` (последний коммит `c87a7ae`). В `main` пока не влит. |
-| Gameplay & World Logic | Issue #9, предложение роли на согласование | Отдельная ветка `gameplay/world-logic`; спецификация ожидает работы и согласования границ. |
+| 2. Сервер и интеграция | Codex координирует и проверяет; Claude Code выполняет сложные задачи | S1 и S2 влиты в `main` через [PR #11](https://github.com/gregkorneev/kidburg/pull/11), merge `50bd4eaf`. Issues #1–#5 закрыты. Остаются #6 и #7 в `r2/server-integration`. |
+| Gameplay & World Logic | Issue #9, предложение роли на согласование | Отдельная ветка `gameplay/world-logic`; границы роли и работа ожидают согласования. |
 | Station Gameplay | Issue #10, предложение роли на согласование | Отдельная ветка `station/gameplay`; пожарная станция не утверждена как MVP. |
 | Роли 1 и 4 | Issues/границы по назначению | Требуется координация с серверным API до интеграции. |
 
 ## Состояние репозитория
 
-- `main` содержит каркас S0. S1 проверен и находится в `r2/server-integration`; последний коммит интеграции — `c87a7ae` (включает `a26d718` и исправления из `b218cc0`).
-- Коммит `a26d718` добавил SQLite DAL, REST-авторизацию, одноразовые WS-тикеты и синхронизацию игроков. Коммит `b218cc0` исправил отклонение слишком длинного пароля и включил Y в проверку скорости.
-- Ветка `r2/server-integration` — целевая ветка роли 2; S1 интегрирован туда, но пока не влит в `main`.
-- Issues #1–#8 описывают роли 2 и этапы S1–S3. Issues #9 и #10 содержат предложения двух дополнительных ролей.
+- `main` содержит S0, S1 и S2. S1 включает SQLite DAL, REST-авторизацию, одноразовые WS-тикеты и синхронизацию игроков; S2 — фикстуры мира, зеркало кеша чанков и сохранение позиций.
+- Проверка файлов мира до старта отклоняет отсутствующие или изменённые чанки, чтобы зеркало соответствовало реально доступному миру.
+- PR #11 слит merge-коммитом `50bd4eafaab141e7bef4095eb0b427ba9c76c7f3`; целевая роль2-ветка `r2/server-integration` сохраняется для оставшихся S3 задач.
+- Issues #1–#5 закрыты. Координационный #8 оставлен открытым; в нём отмечены выполненные задачи, а #6/#7 остаются незавершёнными.
 
 ## Проверки
 
-- `npm run verify`: 44/44 теста; сервер поднялся на случайном порту, `/health` ответил успешно.
-- `git diff --check`: прошёл.
-- Реальные LAN-клиенты и офлайн-режим на отдельном ноутбуке ещё не проверялись.
+- `npm run verify` на `main`: 61/61 тест, `/health` ok.
+- `git diff --check` прошёл при ревью.
+- Реальные LAN-клиенты, отдельный офлайн-ноутбук и smoke/load для S3 ещё не проверялись.
 
 ## Открытые вопросы
 
-- В `docs/lead-spec.md` фикстуры мира и `scripts/ws-smoke.mjs` указаны в S1, а Issues #4 и #7 относят связанные задачи к S2/S3. До тегирования `cp1-hello` нужно согласовать, какой план является источником объёма.
-- S1 интегрирован в `r2/server-integration`, но не в `main`; финальная сборка и клиентская интеграция ещё не проверены.
-- `client/index.html` отсутствует; production build и разработческий клиент ещё не готовы.
+- `docs/lead-spec.md` и Issues по-разному группируют smoke-клиент относительно этапов. Фикстуры выполнены в #4; smoke/load остаётся в Issue #7.
+- Production build и клиентская интеграция требуют отдельной проверки; `client/index.html` отсутствует.
+- Следующие задачи роли 2: [#6 — WebSocket-мосты](https://github.com/gregkorneev/kidburg/issues/6) и [#7 — боты и smoke/load](https://github.com/gregkorneev/kidburg/issues/7).
 
 ## GitHub Issues
 
-- Роль 2: [#8 — план S1–S3](https://github.com/gregkorneev/kidburg/issues/8); подзадачи [#1](https://github.com/gregkorneev/kidburg/issues/1)–[#7](https://github.com/gregkorneev/kidburg/issues/7). Целевая общая ветка — `r2/server-integration`.
+- Роль 2: [#8 — план S1–S3](https://github.com/gregkorneev/kidburg/issues/8); завершены [#1](https://github.com/gregkorneev/kidburg/issues/1)–[#5](https://github.com/gregkorneev/kidburg/issues/5), открыты [#6](https://github.com/gregkorneev/kidburg/issues/6) и [#7](https://github.com/gregkorneev/kidburg/issues/7). Общая ветка роли — `r2/server-integration`.
 - Gameplay & World Logic: [#9](https://github.com/gregkorneev/kidburg/issues/9), ветка `gameplay/world-logic`.
 - Station Gameplay: [#10](https://github.com/gregkorneev/kidburg/issues/10), ветка `station/gameplay`.
-
-S1 серверной роли интегрирован в `r2/server-integration`. Этап целиком требует решения по фикстурам мира/smoke-клиенту и последующей проверки в общей сборке.
