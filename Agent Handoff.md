@@ -8,6 +8,8 @@
 
 **Оставшаяся работа роли 2:** продолжать в общей ветке `r2/server-integration`, начиная с #6 (мосты к агентам/задачам/чату), затем #7 (боты и smoke/load). Issue #8 остаётся открытым. При интеграции SG-06 подключить опубликованный обработчик из `station/gameplay` к WebSocket с авторитетными userId/позициями и `task_state`.
 
+**Мост NPC → Ollama (2026-10-31):** в `r2/server-integration` (`2cfda7c`, не в `main`) готов `npc_talk` → поток `agent_*` через локальную Ollama; verify 134/134. Для запуска: `ollama list`, `OLLAMA_MODEL=<имя> npm start` (загрузка при отсутствии: `ollama pull qwen3:8b`). Код в `server/agents/` написан по прямому заданию Codex — роль 3 должна проверить. Память: `agent_memory.turns = [{role, text}]`. Осталось из #6: `chat`, `task_answer`. Основной каталог репозитория может быть занят другим агентом — смотри `git worktree list`; моя копия: `.claude/worktrees/ollama-bridge`.
+
 **Известное ограничение проверки:** localhost и LAN-IP проверены на одном компьютере; второй компьютер и офлайн-сценарий отдельно не проверялись. Не описывай их как подтверждённые. Для первого запуска открой `/firefighter-preview.html`; прогресс станции пока локальный.
 
 **Другие роли:** Issue #10 назначен `kseniyastegantseva`; в текущем запросе подтверждено разрешение тимлида на компоненты станции. SG-06 добавил изолированный SQLite обработчик в `server/tasks/firefighter_station_v1.js`; коммит `d25b5134a6f0b8bb9e4f160629b80607856a9bed` опубликован в `station/gameplay`. Для сквозного запуска нужен владелец роли 2: dispatch `task_answer` в `server/net/game.js`, передача авторизованного userId и серверной позиции, согласованные мировые точки станции и ответ `task_state`. Не менять `shared/`, `server/net/` или `server/db/` этой ролью.
