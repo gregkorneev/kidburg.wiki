@@ -32,3 +32,4 @@
 - [[Gameplay-Decision-Request]]
 - [[GL-03-State-Model]]
 - [[GL-04-NPC-Interaction]]
+- [[GL-05-Universal-Task-Logic]]
