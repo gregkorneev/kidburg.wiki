@@ -1,7 +1,7 @@
 # Недавнее обновление
 
-- Ветки `codex/city-plaza-graphics` (`9d57d82`) и `codex/firefighter-preview-auth` (`80cf6d2`) слиты без squash в `main` merge-коммитами `2bbef56` и `11f7033`; обе исходные истории сохранены. `origin/main` подтверждён на `11f7033`.
-- Авторизация остаётся на главном экране: пожарная локация использует активную сессию, а при её отсутствии или истечении возвращает на `/`; форма входа в preview не монтируется. Итоговая проверка `npm run verify` — 351/351, встроенный `/health` ok.
+- `codex/auth-hardening` от `main` (`11f7033`) переводит парольные хеши на Argon2id + `AUTH_PEPPER`, обновляет legacy scrypt-хеш после успешной авторизации, меняет хранение session token digest на HMAC-SHA-256 и ограничивает `/api/login`/`/api/register` существующим IP-лимитером.
+- Проверки: `npm run verify` — 353/353 и `/health` ok; `npm run build` успешен с предупреждением о крупном чанке; `git diff --check` чистый. Не публиковать `AUTH_PEPPER` или `AUTH_SESSION_SECRET`; см. [[Networking]] и `docs/AUTHENTICATION.md`.
 
 # Agent Handoff
 
