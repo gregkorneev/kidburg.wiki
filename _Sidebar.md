@@ -37,3 +37,5 @@
 - [[GL-07-Learning-Outcomes]]
 - [[GL-08-Acceptance-Tests]]
 - [[GL-09-Station-Template]]
+- [[GL-AUDIT-REPORT]]
+- [[GL-LEAD-HANDOFF]]
