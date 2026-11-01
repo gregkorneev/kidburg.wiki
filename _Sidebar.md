@@ -5,6 +5,7 @@
 - [[Roadmap]]
 - [[Current Work]]
 - [[Radio Station]]
+- [[Pianist Preview]]
 
 **Архитектура**
 - [[Architecture]]
