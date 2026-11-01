@@ -4,7 +4,7 @@
 
 - `main` на `7461806` содержит обновлённый экран авторизации: две равные панели, большой логотип на однотонной левой половине, форма входа справа; на узких экранах панели идут вертикально. Проверено `npm run verify` (388/388), `npm run build`, визуально desktop и mobile. Сервер перезапущен, комната `XBVR`, `/health` ok.
 
-- Ветка `station/pianist-preview`, новый коммит `dd1b919` удаляет обязательный ритмический этап: после репетиции открывается концерт, временных ограничений нет. Preview доступен только на Vite dev по `/musician-preview.html`, в production build не включён. Браузерный сценарий до аплодисментов и повтор пройдены. Проверки: 373/373, build и verify успешны. Изменена только папка `client/stations/pianist/`.
+- Ветка `station/pianist-preview`, коммит `89cf6cc`: ритмический этап удалён, после репетиции сразу концерт; пианист сидит у обоих инструментов, сидящие зрители и стулья удалены. Полный браузерный сценарий с повтором пройден на 1280×720, 1366×768 и 1920×1080. `npm test`/`npm run verify` — 376/376, build успешен. Изменена только папка `client/stations/pianist/`; preview доступен через Vite по `/musician-preview.html`, в production build не включён.
 - `main` на `89c8d39` переводит парольные хеши на Argon2id + `AUTH_PEPPER`, обновляет legacy scrypt-хеш после успешной авторизации, меняет хранение session token digest на HMAC-SHA-256 и ограничивает `/api/login`/`/api/register` существующим IP-лимитером.
 - Проверки: `npm run verify` — 353/353 и `/health` ok; `npm run build` успешен с предупреждением о крупном чанке; `git diff --check` чистый. Не публиковать `AUTH_PEPPER` или `AUTH_SESSION_SECRET`; см. [[Networking]] и `docs/AUTHENTICATION.md`.
 
