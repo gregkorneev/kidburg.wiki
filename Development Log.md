@@ -8,7 +8,7 @@
 - Изменённые компоненты: `client/engine/app.js`, `client/engine/city-entrance.js`, `client/engine/city-mechanisms.js`, `client/engine/interactions/`, `server/world/placement.js`, `shared/interaction-contracts.js`, тесты.
 - Проверки: `npm run verify` — 704/704, `/health` ok; `npm run build` успешен (предупреждение Vite о чанке Three.js более 500 КБ); `npm run check:offline` успешен; ручная браузерная проверка не выполнялась.
 - Проблемы: визуальная проверка входа через анимированную дверь не выполнялась.
-- Результат: коммит `6c07b35` подготовлен к публикации в `main`.
+- Результат: коммит `6c07b35` опубликован в `origin/main`.
 - Коммит: `6c07b35` (`мир: уточнить входы и размещение предметов`).
 - Следующие действия: проверить переходы и расположение предметов в браузере.
 
