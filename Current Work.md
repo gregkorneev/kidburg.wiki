@@ -8,7 +8,7 @@
 
 # Current Work
 
-**Вход в цветочную лавку из города, 2026-11-01:** коммит `27ed7a8` отправлен в `origin/station/florist-preview`. У юго-западной дорожки добавлена зона входа в центральную дверь: подсказка «Войти в цветочную лавку», `E` открывает `/florist-preview.html`. Preview включён в production-сборку Vite и попадает в `dist`. `npm run verify` — 366/366, `/health` ok; `npm run build` успешно. Ручной проход перехода в браузере не выполнялся.
+**Станция «Флорист» в main, 2026-11-01:** ветка `station/florist-preview` слита без squash merge-коммитом `f9787ff`; вся история из шести feature-коммитов сохранена. Вход из города работает по `E`, `/florist-preview.html` включён в production-сборку. На объединённом коде `npm run verify` — 386/386 и `npm run build` успешно. Сервер запущен с кода `f9787ff`; `/health`, `/` и `/florist-preview.html` отвечают 200/ok. Основная локальная папка `kidburg` оставлена без изменений из-за незакоммиченных пользовательских файлов.
 
 **Preview станции «Музыкант-пианист», 2026-11-01:** ветка `station/pianist-preview`, коммиты `1aa5f45`, `eb977ec` от `main` (`67b7231`). Готова отдельная dev-страница `/musician-preview.html`: урок нот, репетиция мелодии, метроном на 90 BPM, концерт, повтор, локальный звук и качество графики. Реализация ограничена `client/`; production entry, сервер и `shared/` не менялись. `npm run verify` — 372/372 и `/health` ok, `npm run build` успешно. Подробности: [[Pianist Preview]].
 
