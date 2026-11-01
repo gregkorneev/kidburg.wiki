@@ -16,7 +16,7 @@
 
 ## Скин игрока между игровыми локациями (2026-11-01)
 
-Реализация в `codex/player-skin-all-locations`, коммит `9feb6aa`. `client/engine/player-appearance.js` — единый расчёт по ID игрока и `user.appearance.color`. Город передаёт ID из `welcome`; пожарный preview берёт пользователя из `client.api.auth.session()`, цветочный и пекарский previews читают ту же `sessionStorage` через `currentPlayerAppearance()`. Сцены принимают `appearance` как параметр; наставники и рабочие слои станций сохраняются. Без сессии локальные previews оставляют прежний демо-образ. Новые игровые preview должны передавать appearance из этого helper в сцену. Тесты: helper 4/4, `npm run verify` 427/427, сборка успешна. Визуальная проверка всех комнат ещё не выполнялась.
+В `main` включено cherry-pick-коммитом `e99de15` (исходный коммит `9feb6aa`); `origin/main` указывает на `e99de15`. `client/engine/player-appearance.js` — единый расчёт по ID игрока и `user.appearance.color`. Город передаёт ID из `welcome`; пожарный preview берёт пользователя из `client.api.auth.session()`, цветочный и пекарский previews читают ту же `sessionStorage` через `currentPlayerAppearance()`. Сцены принимают `appearance` как параметр; наставники и рабочие слои станций сохраняются. Без сессии локальные previews оставляют прежний демо-образ. Новые игровые preview должны передавать appearance из этого helper в сцену. Проверки на `main`: helper 4/4, `npm run verify` 428/428, сборка успешна. Визуальная проверка всех комнат ещё не выполнялась.
 
 ## Камера от третьего лица (2026-11-01)
 

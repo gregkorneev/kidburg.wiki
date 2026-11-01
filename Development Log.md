@@ -38,8 +38,8 @@
 - **Изменённые компоненты:** `client/engine/player-appearance.js` (+ тест), `client/engine/app.js`, preview и scene пожарной части, цветочной лавки и пекарни.
 - **Проверки:** focused test — 4/4; `npm run verify` — 427/427; `npm run build` успешно с предупреждением Vite о чанке свыше 500 КБ; `git diff --check` чистый.
 - **Проблемы:** ручной визуальный проход по всем сценам не выполнялся.
-- **Результат:** коммит запушен в `origin/codex/player-skin-all-locations`; не слит в `main`.
-- **Коммит:** `9feb6aa` (`client: reuse player skin across locations`).
+- **Результат:** исходный коммит запушен в `origin/codex/player-skin-all-locations` и включён в `main` cherry-pick-коммитом `e99de15` поверх отдельной правки `50708b7`; `origin/main` указывает на `e99de15`.
+- **Коммит:** `9feb6aa` (`client: reuse player skin across locations`), cherry-pick в `main`: `e99de15`.
 - **Следующие действия:** проверить визуально, что видны те же лицо, волосы и одежда при переходе между городом и каждой станцией.
 
 ## 2026-11-01 — вид от третьего лица во всех игровых локациях
