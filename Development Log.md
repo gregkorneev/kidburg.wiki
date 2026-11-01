@@ -6,7 +6,7 @@
 - **Реализация:** после успешного `station_state` клиент применяет `station.spawn`, сбрасывает throttle отправки и отправляет синхронную `station_pos`. Добавлены `setPosition` для цветочной и музыкальной сцен; пекарня уже имела setter.
 - **Решения:** ограничения скорости сервера не менялись. Роль 2 проверила `shared/protocol.js` и `shared/station-npcs.js`: замечаний нет. Второй LLM-судья не включён, потому что live-выборки показали ложные пропуски.
 - **Изменённые компоненты:** общий station link, previews и сцены трёх станций, тест связи, документация проверок и handoff.
-- **Проверки:** `npm run verify` — 725/725, `/health` ok; station-link проверяет вход и реконнект со старой позицией; build и `check:offline` успешны; `git diff --check` чистый.
+- **Проверки:** `env -u ADMIN_PASSWORD npm test` и `env -u ADMIN_PASSWORD npm run verify` — 725/725, `/health` ok; station-link проверяет вход и реконнект со старой позицией; build и `check:offline` успешны; `git diff --check` чистый. Обычный `npm test` при заданной ADMIN_PASSWORD дал 724/725 из-за существующего теста отключённой админки (200 вместо 503).
 - **Проблемы:** повторный браузерный UI-прогон недоступен, Local browser use выключен в Work settings.
 - **Результат:** рабочая ветка `local/ai-agents-all-stations` опубликована в origin. Браузерная приёмка не завершена; PR не создавался.
 - **Коммит:** `268d75b`.
