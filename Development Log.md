@@ -6,7 +6,7 @@
 - Реализация: клиент передаёт `instance=city` или `instance=firefighter` при WebSocket upgrade; сервер принимает только эти два значения и группирует nearby-рассылку также по instance. Если параметр отсутствует, используется `city`.
 - Решения: координаты, физика, проверки действий и SQLite-сохранение позиции не менялись; instance относится к сетевому соединению.
 - Изменённые компоненты: `client/engine/net.js`, `client/engine/app.js`, `client/stations/firefighter/preview.js`, `server/net/game.js`, WebSocket-тесты и тестовые помощники.
-- Проверки: сетевые regression-тесты — 42/42; `env -u ADMIN_PASSWORD npm run verify` — 613/613 и `/health` ok; `npm run build` успешен; `git diff --check` чистый. Обычный `npm run verify` сначала упал только на тесте админки, потому что в окружении задан `ADMIN_PASSWORD`; без него весь набор прошёл.
+- Проверки: целевые сетевые тесты в чистой worktree на `origin/main` — 45/45; `env -u ADMIN_PASSWORD npm run verify` — 738/738 и `/health` ok; `npm run build` успешен; `git diff --check` чистый. Обычный `npm run verify` в исходной рабочей копии упал только на тесте админки из-за заданного в окружении `ADMIN_PASSWORD`; без него полный набор прошёл.
 - Проблемы: ручная LAN-проверка не выполнялась. Для применения к запущенному серверу нужно перезапустить сервер и обновить обе страницы.
 - Результат: commit `2b053f7` опубликован в `main`; существующие изменения основной рабочей копии не включены.
 - Коммит: `2b053f7` (`network: isolate players by game instance`).
