@@ -8,6 +8,8 @@
 
 # Current Work
 
+**Вход в цветочную лавку из города, 2026-11-01:** коммит `27ed7a8` отправлен в `origin/station/florist-preview`. У юго-западной дорожки добавлена зона входа в центральную дверь: подсказка «Войти в цветочную лавку», `E` открывает `/florist-preview.html`. Preview включён в production-сборку Vite и попадает в `dist`. `npm run verify` — 366/366, `/health` ok; `npm run build` успешно. Ручной проход перехода в браузере не выполнялся.
+
 **Preview станции «Музыкант-пианист», 2026-11-01:** ветка `station/pianist-preview`, коммиты `1aa5f45`, `eb977ec` от `main` (`67b7231`). Готова отдельная dev-страница `/musician-preview.html`: урок нот, репетиция мелодии, метроном на 90 BPM, концерт, повтор, локальный звук и качество графики. Реализация ограничена `client/`; production entry, сервер и `shared/` не менялись. `npm run verify` — 372/372 и `/health` ok, `npm run build` успешно. Подробности: [[Pianist Preview]].
 
 **Усиление парольной авторизации, 2026-11-01:** коммит `89c8d39` в `main` (fast-forward от `11f7033`). Пароли хешируются Argon2id с `AUTH_PEPPER`; старые scrypt-аккаунты обновляются при успешном входе. Токены сессий хранятся как HMAC-SHA-256 с `AUTH_SESSION_SECRET` или случайным ключом запуска. `/api/login` и `/api/register` используют общий IP-лимитер. Парольный вход включается `PASSWORD_AUTH=1` и требует pepper. `npm run verify` — 353/353, `npm run build` успешно; остаётся предупреждение Vite о крупном JS-чанке. Код ещё не опубликован; требуется обычный push feature-ветки. Коммит `89c8d39` (`auth: harden password and session hashing`) отправлен в `origin/main`; `codex/auth-hardening` удалена локально и на origin.
