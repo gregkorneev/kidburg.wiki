@@ -3,7 +3,7 @@
 # GL-08 — Приёмочные сценарии «Города профессий»
 
 > **Статус:** проект плана приёмки, не отчёт об успешном тестировании.  
-> **Связано с:** [Issue #9 — Gameplay & World Logic](https://github.com/gregkorneev/kidburg/issues/9).  
+> **Связано с:** [Issue #9 — Gameplay & World Logic](https://github.com/gregkorneev/CARRIERIUM/issues/9).<br>
 > **Область ответственности:** общая логика города, а не содержание и механики отдельных станций.  
 > **Дата подготовки:** 31.10.2026.
 

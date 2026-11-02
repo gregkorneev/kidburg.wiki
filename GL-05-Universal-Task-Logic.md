@@ -2,8 +2,8 @@
 
 # GL-05 — Универсальная логика профессиональных заданий
 
-**Проект:** «Город профессий» (`gregkorneev/kidburg`)  
-**Связанный Epic:** [Issue #9 — Gameplay & World Logic](https://github.com/gregkorneev/kidburg/issues/9)  
+**Проект:** «Город профессий» (`gregkorneev/CARRIERIUM`)<br>
+**Связанный Epic:** [Issue #9 — Gameplay & World Logic](https://github.com/gregkorneev/CARRIERIUM/issues/9)<br>
 **Статус:** проектная спецификация, **на согласовании**  
 **Ответственность:** общая концепция и логика города; разработка содержимого каждой станции закрепляется за другим участником.  
 **Связанные страницы:** [[GL-01-City-Structure]], [[GL-02-Core-Loop]], [[GL-03-State-Model]], [[GL-04-NPC-Interaction]].

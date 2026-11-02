@@ -12,6 +12,20 @@
 - **Коммит:** `058d8fe` (`docs: обновить README проекта`); публикация Wiki выполняется отдельно.
 - **Следующие действия:** нет.
 
+## 2026-11-02 · Обновление ссылок после переименования репозитория
+
+- **Задача:** привести команды и ссылки проекта к новому имени репозитория.
+- **Цель:** чтобы clone-команда, ссылки на Wiki и документация указывали на `gregkorneev/CARRIERIUM`.
+- **Контекст:** GitHub сообщил новое имя репозитория; старые адреса проекта оставались в README и ссылках Wiki.
+- **Реализация:** обновлены clone-команда, директория после clone, ссылки на репозиторий и Wiki в README; внешние ссылки на issues и коммиты Wiki приведены к новому адресу; инструкция Obsidian указывает на `CARRIERIUM.wiki`. Локальные Git remotes обновлены, Wiki-клон перемещён в соседнюю папку с новым именем.
+- **Решения:** существующий checkout проекта и специфичный путь серверной копии не переименовывались; исторические записи о временных каталогах сохранены.
+- **Изменённые компоненты:** `README.md`, Wiki и локальные Git remotes.
+- **Проверки:** `gh repo view` и `git ls-remote` подтвердили доступность нового репозитория и Wiki; `npm run wiki:pull` и `npm run wiki:status` прошли с новым URL и путём; `env -u ADMIN_PASSWORD npm run verify` — 793/793 и `/health` ok; `git diff --check` успешен.
+- **Проблемы:** нет.
+- **Результат:** README опубликован в `gregkorneev/CARRIERIUM`; Wiki привязана к новому адресу.
+- **Коммит:** `8bd1ba0` (`docs: обновить ссылки после переименования репозитория`).
+- **Следующие действия:** нет.
+
 ## 2026-11-02 · Команды запуска сервиса в README
 
 - **Задача:** добавить команды для обновления и запуска подготовленной серверной копии.
@@ -687,14 +701,14 @@
 ## 2026-10-31 — Задача на браузерный клиент роли 1
 
 - **Задача:** оформить разработку браузерного 3D-клиента и сетевого игрового цикла отдельным GitHub Issue.
-- **Решение:** создан [Issue #12](https://github.com/gregkorneev/kidburg/issues/12) и ветка `r1/client-mvp` от `main`. Объём следует CODEOWNERS: клиентский runtime/3D принадлежит роли 1; `client/ui` остаётся ролью 4, а `shared/` и сервер не затрагиваются.
+- **Решение:** создан [Issue #12](https://github.com/gregkorneev/CARRIERIUM/issues/12) и ветка `r1/client-mvp` от `main`. Объём следует CODEOWNERS: клиентский runtime/3D принадлежит роли 1; `client/ui` остаётся ролью 4, а `shared/` и сервер не затрагиваются.
 - **Состояние:** Issue открыт, реализация ещё не начиналась.
 - **Следующее действие:** передать Claude Code промпт на выполнение задачи в `r1/client-mvp`, проверить фактический diff и тесты, затем интегрировать после успешной приёмки.
 
 ## 2026-10-31 — S1/S2 интегрированы в main
 
 - **Задача:** завершить проверку S2 от Claude Code, исправить найденный риск доставки чанков и интегрировать S1/S2.
-- **Реализация:** S2 коммиты Claude `39ff717` (фикстуры и зеркало кеша) и `14f7b5f` (сохранение позиции) сохранены в `r2/server-integration`. Codex добавил `d790eb0` с проверкой наличия и размера файлов всех чанков до запуска мира. Создан и слит [PR #11](https://github.com/gregkorneev/kidburg/pull/11), merge commit `50bd4eafaab141e7bef4095eb0b427ba9c76c7f3`.
+- **Реализация:** S2 коммиты Claude `39ff717` (фикстуры и зеркало кеша) и `14f7b5f` (сохранение позиции) сохранены в `r2/server-integration`. Codex добавил `d790eb0` с проверкой наличия и размера файлов всех чанков до запуска мира. Создан и слит [PR #11](https://github.com/gregkorneev/CARRIERIUM/pull/11), merge commit `50bd4eafaab141e7bef4095eb0b427ba9c76c7f3`.
 - **Решение ревью:** ранее зеркало могло считать чанк отправленным, если чтение файла завершалось ошибкой. Сервер теперь отклоняет отсутствующий или изменённый чанк при загрузке мира; тест покрывает отсутствующий и неверного размера файл.
 - **Проверки:** независимый `npm run verify` на ветке роли — 61/61 тест. После слияния на `main` повторно: 61/61 тест и `/health` ok. `git diff --check` чистый.
 - **GitHub:** PR #11 автоматически закрыл #4 и #5; после проверки интеграции закрыты выполненные #1, #2 и #3. Issue #8 обновлён: #1–#5 отмечены выполненными, #6 и #7 остаются.
@@ -814,7 +828,7 @@
 
 ## 2026-10-31 — Клиентский MVP роли 1
 
-- **Задача:** Issue [#12](https://github.com/gregkorneev/kidburg/issues/12), браузерный Three.js-клиент и сетевой игровой цикл.
+- **Задача:** Issue [#12](https://github.com/gregkorneev/CARRIERIUM/issues/12), браузерный Three.js-клиент и сетевой игровой цикл.
 - **Результат:** реализация опубликована в `r1/client-mvp`, последний коммит `e38cbad`. Добавлены engine/API, загрузка и освобождение чанков, управление, удалённые игроки, HUD и точка интеграции `mountUI(api)`. Issue #12 закрыт после проверки.
 - **Объём:** изменены только файлы клиента роли 1 и клиентские тесты; `shared/`, сервер, UI роли 4 и зависимости не менялись.
 - **Проверки:** `npm run build` успешно; `npm run verify` — 91/91; `git diff --check` чистый.
@@ -825,7 +839,7 @@
 ## 2026-10-31 — Preview пожарной станции в `station/gameplay`
 
 - **Задача:** проверить опубликованные наработки станции «Пожарный» и сравнить с GL-01–GL-09.
-- **Контекст:** получен `origin/station/gameplay` на `a818007`, основан на `main` (`50bd4ea`). [Issue #10](https://github.com/gregkorneev/kidburg/issues/10) всё ещё требует решения тимлида о выборе первой станции и явного назначения владельцев перед реализацией.
+- **Контекст:** получен `origin/station/gameplay` на `a818007`, основан на `main` (`50bd4ea`). [Issue #10](https://github.com/gregkorneev/CARRIERIUM/issues/10) всё ещё требует решения тимлида о выборе первой станции и явного назначения владельцев перед реализацией.
 - **Реализация в ветке:** семь новых файлов под `client/`: отдельная HTML-страница, Three.js-сцена пожарной части, Preact UI и локальный автомат задания. Сценарий: NPC-инструктаж → экипировка → учебная мишень → доставка манекена → итог.
 - **Совпадение с GL:** пожарная часть входит в предложённые пять станций; прототип даёт конкретный пример вертикального среза и включает безопасную оговорку, что упражнение не заменяет реальные инструкции. Серверные контракты и общий код не менялись.
 - **Расхождения/границы:** прототип требует начать с разговора с NPC, тогда как GL-02/04/06/09 оставляют это решение открытым и не предполагают обязательность по умолчанию. Состояние только локальное, без ИИ/памяти NPC, сетевой проверки и серверного сохранения; путь и координаты сцены — отдельные от чанкового мира. Поэтому это preview, а не готовый вертикальный срез по GL-08 или SG-06/07.
@@ -850,14 +864,14 @@
 - **Изменённые компоненты:** `client/firefighter-preview.html`; `client/stations/firefighter/{preview.js,scene.js,state.js,state.test.js,style.css,ui.js}`.
 - **Проверки:** `npm run verify` после коммита — 66/66 тестов, `/health` ok; тесты автомата — 5/5; проверки синтаксиса JS прошли; поиск внешних URL/импортов не нашёл совпадений; локальные HTTP-запросы к HTML, JS и CSS вернули 200; отдельная production-сборка preview прошла (582.22 kB JS, предупреждение о размере чанка). Стандартный `npm run build` остаётся заблокирован отсутствующим `client/index.html`. Browser Use заблокировал переход на `localhost`, поэтому визуальная проверка сцены не выполнена.
 - **Проблемы:** обычный `git push origin HEAD:station/gameplay` завершился ошибкой `could not read Username for 'https://github.com': terminal prompts disabled`. Удалённая ветка проверена: `30c55d39c1d38b9529758b39ef4da5796f9e42fd`; локальный HEAD `a818007e05341933d511e6264928d9d6af63ea7f`. Push **не опубликован**. Wiki push ещё не выполнен.
-- **Результат:** локальный коммит `client: add firefighter station preview`, SHA `a818007e05341933d511e6264928d9d6af63ea7f`; ссылка: https://github.com/gregkorneev/kidburg/commit/a818007e05341933d511e6264928d9d6af63ea7f. Ветка: `station/gameplay`. Время записи статуса/попытки публикации: 2026-10-31 14:05 MSK. Статус публикации коммита: ошибка; удалённый SHA не совпадает.
+- **Результат:** локальный коммит `client: add firefighter station preview`, SHA `a818007e05341933d511e6264928d9d6af63ea7f`; ссылка: https://github.com/gregkorneev/CARRIERIUM/commit/a818007e05341933d511e6264928d9d6af63ea7f. Ветка: `station/gameplay`. Время записи статуса/попытки публикации: 2026-10-31 14:05 MSK. Статус публикации коммита: ошибка; удалённый SHA не совпадает.
 - **Коммит:** `client: add firefighter station preview` — `a818007e05341933d511e6264928d9d6af63ea7f`.
 - **Push:** ошибка из-за отсутствующих HTTPS-учётных данных; удалённая ветка осталась на `30c55d39c1d38b9529758b39ef4da5796f9e42fd`.
 - **Следующие действия:** настроить GitHub-аутентификацию для Git в WSL, обычным push опубликовать ветку и сверить SHA; затем выполнить `npm run wiki:push -- "wiki: document firefighter station preview"` и подтвердить удалённую синхронизацию. После этого перезагрузить `http://localhost:5173/firefighter-preview.html` и провести визуальную/игровую проверку.
 
 # 2026-10-31 15:05 MSK — SG-06: серверная логика станции «Пожарный»
 
-- **Задача:** Issue [#10 — станция «Пожарный»](https://github.com/gregkorneev/kidburg/issues/10), SG-06.
+- **Задача:** Issue [#10 — станция «Пожарный»](https://github.com/gregkorneev/CARRIERIUM/issues/10), SG-06.
 - **Цель:** подготовить проверяемую серверную логику задания с индивидуальным сохранением SQLite, не меняя клиентские/серверные контракты.
 - **Контекст:** ветка `station/gameplay`; автор запроса подтвердил назначение на Issue #10 и разрешение тимлида на компоненты станции. Предыдущий preview опубликован (`a818007e`). Код сетевого моста принадлежит роли 2.
 - **Реализация:** добавлена подробная спецификация, структура реплик/тем Маруси и таблица переходов. Добавлен `firefighter_station_v1`, использующий `transitionTask`/`createInitialState` из существующего чистого клиентского автомата; состояние читается и записывается только через `getTaskProgress` и `saveTaskProgress`. Для каждого действия проверяется серверная позиция относительно соответствующей точки NPC/шкафа/мишени/манекена/зоны. Признаки `done`, `state`, `progress` и координаты из payload не используются.
@@ -865,7 +879,7 @@
 - **Изменённые файлы:** `content/firefighter/FIREFIGHTER_STATION.md`; `server/tasks/firefighter_station_v1.js`; `server/tasks/firefighter_station_v1.test.js`. `shared/`, `server/net/`, `server/db/`, `package.json` и preview-файлы не менялись.
 - **Проверки:** `node --test server/tasks/firefighter_station_v1.test.js client/stations/firefighter/state.test.js` — 12/12; `npm run verify` после коммита — 73/73, `/health` ok; `git diff --check` чисто; отдельная Vite-сборка страницы preview успешна (11 модулей); локальные HTTP HTML/JS/CSS — 200. `npm run build` не проходит из-за отсутствующего `client/index.html`.
 - **Проблемы / ограничения:** `server/net/game.js` пока не диспетчеризует `task_answer`; поэтому сквозной сетевой запуск невозможен. Направление/события попадания по мишени также требуют интерфейса от владельца сетевого модуля. Визуальное прохождение в браузере не выполнялось в рамках этой проверки.
-- **Коммит:** `server: add firefighter station task logic`, SHA `d25b5134a6f0b8bb9e4f160629b80607856a9bed`; [ссылка на коммит](https://github.com/gregkorneev/kidburg/commit/d25b5134a6f0b8bb9e4f160629b80607856a9bed). Ветка `station/gameplay`.
+- **Коммит:** `server: add firefighter station task logic`, SHA `d25b5134a6f0b8bb9e4f160629b80607856a9bed`; [ссылка на коммит](https://github.com/gregkorneev/CARRIERIUM/commit/d25b5134a6f0b8bb9e4f160629b80607856a9bed). Ветка `station/gameplay`.
 - **Push:** обычный `git push origin HEAD:station/gameplay` успешен. Проверен удалённый SHA; он совпадает с локальным `d25b5134a6f0b8bb9e4f160629b80607856a9bed`. Проверка публикации завершена: 2026-10-31 15:05 MSK.
 - **Статус:** серверный обработчик работает напрямую с SQLite в тестах, но не через WebSocket; preview отдельно обслуживается по `/firefighter-preview.html`.
 - **Следующие действия:** владелец роли 2 согласует dispatch `task_answer` → handler → `task_state`, передачу авторитетной позиции и точки станции; после интеграции проверить полный сценарий и визуальный переход UI на серверный state.
@@ -881,12 +895,12 @@
 - **Изменённые компоненты:** `client/engine/`, `client/ui/`, `client/stations/firefighter/`, `client/firefighter-preview.html`, `vite.config.js`.
 - **Проверки:** `npm run build` успешно; `npm run verify` — 105/105 и `/health` ok. localhost и LAN-IP отвечали с того же компьютера; второе устройство не проверялось.
 - **Проблемы:** Vite предупреждает о JS-чанке около 599 KB. Физическое LAN-подключение второго устройства ещё не подтверждено.
-- **Результат:** [PR #14](https://github.com/gregkorneev/kidburg/pull/14) влит; `main` на `2324105e7e8ce4ec6658e5994e3b26ef0e8831f0`. Issue #12 закрыт; `codex/lan-fire-demo` удалена локально и на origin.
+- **Результат:** [PR #14](https://github.com/gregkorneev/CARRIERIUM/pull/14) влит; `main` на `2324105e7e8ce4ec6658e5994e3b26ef0e8831f0`. Issue #12 закрыт; `codex/lan-fire-demo` удалена локально и на origin.
 - **Коммит:** `2324105e7e8ce4ec6658e5994e3b26ef0e8831f0`.
 - **Следующие действия:** проверить второй компьютер; интегрировать SG-06, продолжить Issues #9/#10/#13.
 # 2026-10-31 15:23 MSK — SG-06: регистрация и условия попадания
 
-- **Задача:** Issue [#10 — станция «Пожарный»](https://github.com/gregkorneev/kidburg/issues/10), подготовка сквозной интеграции SG-06.
+- **Задача:** Issue [#10 — станция «Пожарный»](https://github.com/gregkorneev/CARRIERIUM/issues/10), подготовка сквозной интеграции SG-06.
 - **Цель:** зарегистрировать серверный обработчик в принадлежащем роли 4 модуле задач, добавить восстановление состояния и ограничить серверный зачёт учебных попаданий.
 - **Контекст:** перед началом обновлены station/gameplay и Wiki. Предыдущие неопубликованные Wiki-коммиты опубликованы обычным SSH push без force; Wiki была чистой до этой записи. Обработчик server/net/game.js принадлежит роли 2 и оставлен без изменений.
 - **Реализация:** registerTasks(app,ctx) регистрирует app.taskHandlers.handle/getState. Dispatcher вызывает firefighter_station_v1 и существующие SQLite getTaskProgress/saveTaskProgress; read-only getState и action resume возвращают сохранённое состояние. Серверный handler принимает userId отдельно от payload; из клиентского payload читает только action. Для fire_hit сервер проверяет близость к hose point, направление на target в пределах 0.35 радиана и минимальный интервал 160 мс.
@@ -894,8 +908,8 @@
 - **Изменённые файлы:** content/firefighter/FIREFIGHTER_STATION.md; server/tasks/firefighter_station_v1.js; server/tasks/firefighter_station_v1.test.js; server/tasks/index.js; server/tasks/index.test.js. server/net/, server/db/, shared/, package.json и клиентский preview не менялись.
 - **Проверки:** node --test server/tasks/index.test.js server/tasks/firefighter_station_v1.test.js client/stations/firefighter/state.test.js — 14/14; post-commit npm run verify — 75/75, /health ok; git diff --check чистый; /firefighter-preview.html по localhost вернул HTTP 200.
 - **Проблемы:** сквозного WS→UI прохождения пока нет: server/net/game.js не диспетчеризует task_answer; мировые точки NPC/шкафа/hose/target/манекена/safe zone отсутствуют в конфигурации; текущий heading приходит от клиента. Визуальная проверка браузером и интеграционный smoke-test не выполнялись.
-- **Согласование:** точка интеграции app.taskHandlers.handle(userId,taskId,{action},serverContext) и getState предложена владельцу роли 2 в [комментарии Issue #6](https://github.com/gregkorneev/kidburg/issues/6#issuecomment-6543265588). Ответа на момент записи нет; файлы роли 2 не изменялись.
-- **Коммит:** server: register firefighter task handler, SHA 9075587c14dcc2c415b1a48d62e94bca453bae88; [ссылка](https://github.com/gregkorneev/kidburg/commit/9075587c14dcc2c415b1a48d62e94bca453bae88). Ветка station/gameplay.
+- **Согласование:** точка интеграции app.taskHandlers.handle(userId,taskId,{action},serverContext) и getState предложена владельцу роли 2 в [комментарии Issue #6](https://github.com/gregkorneev/CARRIERIUM/issues/6#issuecomment-6543265588). Ответа на момент записи нет; файлы роли 2 не изменялись.
+- **Коммит:** server: register firefighter task handler, SHA 9075587c14dcc2c415b1a48d62e94bca453bae88; [ссылка](https://github.com/gregkorneev/CARRIERIUM/commit/9075587c14dcc2c415b1a48d62e94bca453bae88). Ветка station/gameplay.
 - **Push:** обычный git push origin HEAD:station/gameplay успешен. git ls-remote подтвердил, что удалённый и локальный SHA совпадают: 9075587c14dcc2c415b1a48d62e94bca453bae88. Публикация проверена 2026-10-31 15:23 MSK.
 - **Статус:** SQLite-логика и регистрация handler проверены напрямую; реальный сетевой путь и подключение UI не реализованы до согласования владельца роли 2.
 - **Следующие действия:** дождаться решения роли 2 о внутреннем интерфейсе и heading; получить world interaction points; затем подключить task_answer→handler→task_state со стороны роли 2, подключить UI со стороны владельца клиента и выполнить браузерный сквозной тест, включая два аккаунта и reconnect.
@@ -1599,7 +1613,7 @@
 
 ## 2026-11-02 · Закрыть открытые GitHub issues
 
-- **Задача:** проверить и закрыть все открытые issues репозитория `gregkorneev/kidburg`.
+- **Задача:** проверить и закрыть все открытые issues репозитория `gregkorneev/CARRIERIUM`.
 - **Цель:** привести список задач в соответствие с текущим объёмом прототипа.
 - **Контекст:** в репозитории было открыто шесть issues: #6, #7, #8, #9, #10 и #13. Проверены их описания и текущий статус проекта в `main` и Wiki.
 - **Реализация:** #13 («центральная площадь и город») закрыт как `completed`. #6 (общий чат и интеграция), #7 (боты и нагрузочные проверки), #8 (план S1–S3), #9 (игровая логика и структура города) и #10 (полная станция «Пожарный») закрыты как `not planned` согласно текущему объёму работ.

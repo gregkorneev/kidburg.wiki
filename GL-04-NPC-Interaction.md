@@ -4,7 +4,7 @@
 
 **Проект:** «Город профессий» (kidburg)  
 **Статус:** проектная спецификация, на согласовании  
-**Связанный Issue:** [#9 — Gameplay & World Logic](https://github.com/gregkorneev/kidburg/issues/9)  
+**Связанный Issue:** [#9 — Gameplay & World Logic](https://github.com/gregkorneev/CARRIERIUM/issues/9)<br>
 **Область ответственности:** общая концепция и игровая логика города, не содержание отдельных станций.
 
 ## 1. Цель

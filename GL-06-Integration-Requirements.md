@@ -2,8 +2,8 @@
 
 # GL-06 — Интеграционные требования к общей логике города
 
-> **Проект:** «Город профессий» (`gregkorneev/kidburg`)  
-> **Issue:** [#9 — Gameplay & World Logic](https://github.com/gregkorneev/kidburg/issues/9)  
+> **Проект:** «Город профессий» (`gregkorneev/CARRIERIUM`)<br>
+> **Issue:** [#9 — Gameplay & World Logic](https://github.com/gregkorneev/CARRIERIUM/issues/9)<br>
 > **Статус:** проектная спецификация, на согласовании.  
 > **Область ответственности:** общая логика города; детали заданий, диалогов и контента станций принадлежат другому разработчику.  
 > **Проверка исходного кода:** 31.10.2026, ветка `main`, по файлам `shared/protocol.js`, `shared/agent-api.md`, `shared/constants.js`, `server/net/game.js`, `server/db/index.js`, `server/agents/index.js`, `server/tasks/index.js`.
@@ -117,4 +117,4 @@
 - [GL-03 — модель состояний](GL-03-State-Model)
 - [GL-04 — взаимодействие с NPC](GL-04-NPC-Interaction)
 - [GL-05 — универсальная логика заданий](GL-05-Universal-Task-Logic)
-- [Epic Gameplay #9](https://github.com/gregkorneev/kidburg/issues/9)
+- [Epic Gameplay #9](https://github.com/gregkorneev/CARRIERIUM/issues/9)

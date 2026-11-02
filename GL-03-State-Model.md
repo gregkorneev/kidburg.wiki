@@ -3,7 +3,7 @@
 # GL-03 — Модель состояний игрока, интерфейса и профессионального задания
 
 > **Статус:** проектная спецификация, ожидает согласования тимлида.  
-> **Связь:** [Epic #9](https://github.com/gregkorneev/kidburg/issues/9), [GL-01](GL-01-City-Structure), [GL-02](GL-02-Core-Loop).  
+> **Связь:** [Epic #9](https://github.com/gregkorneev/CARRIERIUM/issues/9), [GL-01](GL-01-City-Structure), [GL-02](GL-02-Core-Loop).<br>
 > **Актуальный состав города:** мэрия (не станция) и пять двухэтажных зданий — пожарная часть, пекарня, цветочная лавка, музыкальная школа, радиостанция. **Больницы нет.**
 
 ## 1. Цель и границы
@@ -168,7 +168,7 @@ idle → sending → queued (необязательно) → streaming → finis
 
 ## 11. Основания
 
-- [Epic #9](https://github.com/gregkorneev/kidburg/issues/9) — первоначальная постановка (в ней пока сохраняются устаревшие ссылки на больницу).
+- [Epic #9](https://github.com/gregkorneev/CARRIERIUM/issues/9) — первоначальная постановка (в ней пока сохраняются устаревшие ссылки на больницу).
 - `docs/PROJECT_CONTEXT.md`, `AGENTS.md` — ограничения архитектуры и правила изменений.
 - `shared/protocol.js` — текущие типы сообщений и коды ошибок; **проверено по `main` 31.10.2026**.
 - Wiki: [GL-01 — структура города](GL-01-City-Structure), [GL-02 — игровой цикл](GL-02-Core-Loop), [предложение руководителю](Gameplay-Decision-Request).

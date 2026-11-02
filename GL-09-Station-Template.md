@@ -2,8 +2,8 @@
 
 # GL-09 — Универсальный шаблон профессиональной станции
 
-**Проект:** «Город профессий» (`gregkorneev/kidburg`)  
-**Связанная задача:** [Issue #9 — Gameplay & World Logic](https://github.com/gregkorneev/kidburg/issues/9)  
+**Проект:** «Город профессий» (`gregkorneev/CARRIERIUM`)<br>
+**Связанная задача:** [Issue #9 — Gameplay & World Logic](https://github.com/gregkorneev/CARRIERIUM/issues/9)<br>
 **Статус:** проектная спецификация, требуется согласование руководителя  
 **Область ответственности:** общая логика и организация города, без разработки содержания отдельных станций.
 

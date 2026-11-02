@@ -2,7 +2,7 @@
 
 # Итоговый аудит Gameplay & World Logic — GL-01–GL-09
 
-**Проект:** `gregkorneev/kidburg`  
+**Проект:** `gregkorneev/CARRIERIUM`<br>
 **Дата проверки:** 31.10.2026  
 **Статус:** аудит спецификаций, **не** приёмка работающей игры и **не** утверждение руководителем.  
 **Основа:** подготовленные Markdown-документы GL-01–GL-09 в текущей рабочей среде; Issue #9; `shared/constants.js`, `shared/protocol.js`, `shared/agent-api.md`, `server/net/game.js`, `server/agents/index.js`, `server/tasks/index.js`, `server/db/index.js` в GitHub `main`.
