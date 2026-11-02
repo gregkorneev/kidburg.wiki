@@ -2,6 +2,11 @@
 - [[Home|Главная]]
 - [[Current Work|Состояние проекта]]
 - [[Professional Stations|Станции]]
+  - [[Firefighter Station|Пожарная часть]]
+  - [[Bakery Station|Пекарня]]
+  - [[Florist Preview|Флорист]]
+  - [[Radio Station|Радио]]
+  - [[Pianist Preview|Музыкальная школа]]
 - [[Project Map|Карта проекта]]
 - [[Obsidian Guide|Открыть в Obsidian]]
 
