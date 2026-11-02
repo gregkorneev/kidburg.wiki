@@ -46,3 +46,7 @@ README и Wiki синхронизированы с финальным обзор
 - `codex/finalize-project-docs` включена в `main` и удалена на `origin` и локально. Других удалённых веток, кроме `main`, нет.
 - Ранее удалённые ветки: `butuzka_Greg_dont_touch`, `codex/session-server-isolation`, `local/ai-agents-all-stations`, `r2/server-integration`, `station/radio` и `station/gameplay`. Локальные ветки и worktree не чистились.
 - На `main@058d8fe`: `env -u ADMIN_PASSWORD npm run verify` — 793/793, `/health` ok; сборка и офлайн-проверка успешны.
+
+## GitHub Issues · 2026-11-02
+
+Открытые issues проверены и закрыты: #13 — `completed` (центральная площадь и город реализованы в `main`); #6, #7, #8, #9 и #10 — `not planned`, поскольку общий чат, боты/load-проверки и дальнейшие игровые эпики не входят в текущий объём подтверждённого прототипа. После закрытия `gh issue list --state open` вернул пустой список. Это решение о текущем объёме работ, а не подтверждение выполнения невыполненных критериев этих пяти задач.
