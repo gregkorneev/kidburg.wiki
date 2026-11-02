@@ -175,3 +175,9 @@
 Коммит `59a2853` опубликован в `main`. Основная кнопка «Войти» сначала отправляет имя и код комнаты без внешности. Корректный сохранённый `appearance.avatar`, включая старый формат без `hairColor`, даёт немедленный вход. Для нового игрока или профиля без корректного скина `/api/join` отвечает `400 appearance_required` без выдачи сессии; UI открывает создание персонажа. Повторный запрос сохраняет выбор в тот же существующий профиль либо создаёт новый. Сохранённый скин при входе не перезаписывается.
 
 Проверено: `npm run verify` — 790/790 и `/health` ok (без `ADMIN_PASSWORD` в окружении, иначе существующий тест закрытой админки зависит от окружения); `npm run build`, `npm run check:offline`, `git diff --check` успешны. Ручной браузерный проход не выполнялся.
+
+## Рабочие копии · 2026-11-02
+
+- Удалены чистые и уже влитые worktree `kidburg-auth-merge`, `kidburg-skin-onboarding` и `kidburg-station-florist-preview`; их коммиты достижимы из локального `main`. Ветка `codex/skin-onboarding` сохранена.
+- Основной checkout `/Users/korneev/Desktop/kidburg` находится на detached HEAD `c6dec37` и содержит незакоммиченные изменения; не очищать его.
+- Сохранены `kidburg-central-city` и `kidburg-central-city-current` с незавершёнными изменениями, `kidburg-bakery-overhaul` и `kidburg-main-florist-merge` с материалами проверок, а также `kidburg.wiki`.
