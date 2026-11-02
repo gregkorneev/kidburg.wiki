@@ -1,0 +1,220 @@
+{
+  "nodes": [
+    {
+      "id": "home",
+      "type": "file",
+      "file": "Home.md",
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 220
+    },
+    {
+      "id": "city",
+      "type": "text",
+      "text": "# Игровой клиент\n\nThree.js + Preact\n\nГород и пять станций",
+      "x": 400,
+      "y": -40,
+      "width": 320,
+      "height": 180
+    },
+    {
+      "id": "engine",
+      "type": "file",
+      "file": "Architecture.md",
+      "x": 820,
+      "y": -100,
+      "width": 340,
+      "height": 250
+    },
+    {
+      "id": "stations",
+      "type": "file",
+      "file": "Professional Stations.md",
+      "x": 400,
+      "y": 240,
+      "width": 340,
+      "height": 240
+    },
+    {
+      "id": "network",
+      "type": "file",
+      "file": "Networking.md",
+      "x": 1250,
+      "y": -160,
+      "width": 330,
+      "height": 220
+    },
+    {
+      "id": "shared",
+      "type": "text",
+      "text": "# Общие контракты\n\nshared/\n\nПротокол, чанки, задания, аватары и объекты",
+      "x": 1250,
+      "y": 120,
+      "width": 330,
+      "height": 220
+    },
+    {
+      "id": "server",
+      "type": "text",
+      "text": "# Игровой сервер\n\nNode.js + Fastify + WebSocket\n\nОдин сервер в LAN",
+      "x": 820,
+      "y": 280,
+      "width": 340,
+      "height": 210
+    },
+    {
+      "id": "tasks",
+      "type": "file",
+      "file": "NPC and AI.md",
+      "x": 1250,
+      "y": 400,
+      "width": 340,
+      "height": 240
+    },
+    {
+      "id": "db",
+      "type": "file",
+      "file": "Database.md",
+      "x": 1650,
+      "y": 280,
+      "width": 320,
+      "height": 220
+    },
+    {
+      "id": "world",
+      "type": "file",
+      "file": "World Streaming.md",
+      "x": 1650,
+      "y": -40,
+      "width": 320,
+      "height": 220
+    },
+    {
+      "id": "status",
+      "type": "file",
+      "file": "Current Work.md",
+      "x": 0,
+      "y": 330,
+      "width": 340,
+      "height": 250
+    },
+    {
+      "id": "quality",
+      "type": "file",
+      "file": "Testing.md",
+      "x": 400,
+      "y": 620,
+      "width": 320,
+      "height": 210
+    },
+    {
+      "id": "issues",
+      "type": "file",
+      "file": "Known Issues.md",
+      "x": 0,
+      "y": 680,
+      "width": 340,
+      "height": 250
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "fromNode": "home",
+      "toNode": "city",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "игрок"
+    },
+    {
+      "id": "e2",
+      "fromNode": "city",
+      "toNode": "stations",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "label": "выбирает"
+    },
+    {
+      "id": "e3",
+      "fromNode": "city",
+      "toNode": "engine",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "клиент"
+    },
+    {
+      "id": "e4",
+      "fromNode": "engine",
+      "toNode": "network",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "HTTP + WebSocket"
+    },
+    {
+      "id": "e5",
+      "fromNode": "engine",
+      "toNode": "shared",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "контракты"
+    },
+    {
+      "id": "e6",
+      "fromNode": "engine",
+      "toNode": "server",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "label": "игровой ввод"
+    },
+    {
+      "id": "e7",
+      "fromNode": "server",
+      "toNode": "tasks",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "проверяет"
+    },
+    {
+      "id": "e8",
+      "fromNode": "tasks",
+      "toNode": "db",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "сохраняет"
+    },
+    {
+      "id": "e9",
+      "fromNode": "server",
+      "toNode": "world",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "загружает"
+    },
+    {
+      "id": "e10",
+      "fromNode": "home",
+      "toNode": "status",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "label": "статус"
+    },
+    {
+      "id": "e11",
+      "fromNode": "status",
+      "toNode": "quality",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "проверки"
+    },
+    {
+      "id": "e12",
+      "fromNode": "status",
+      "toNode": "issues",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "label": "границы"
+    }
+  ],
+  "version": "1.0.0"
+}

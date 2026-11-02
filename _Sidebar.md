@@ -1,43 +1,41 @@
 **Город профессий**
-- [[Home]]
-- [[Project Vision]]
-- [[Requirements]]
-- [[Roadmap]]
-- [[Current Work]]
-- [[Radio Station]]
-- [[Pianist Preview]]
+- [[Home|Главная]]
+- [[Current Work|Состояние проекта]]
+- [[Professional Stations|Станции]]
+- [[Project Map|Карта проекта]]
+- [[Obsidian Guide|Открыть в Obsidian]]
 
-**Архитектура**
-- [[Architecture]]
-- [[Codebase Guide]]
-- [[Networking]]
-- [[World Streaming]]
-- [[Database]]
-- [[NPC and AI]]
+**Как устроено**
+- [[Architecture|Архитектура]]
+- [[Codebase Guide|Структура кода]]
+- [[Networking|Сеть]]
+- [[World Streaming|Мир и чанки]]
+- [[Database|Данные и SQLite]]
+- [[NPC and AI|Наставники и AI]]
+- [[Art Direction|Графика]]
 
-**Графика**
-- [[Art Direction]]
+**Качество и продолжение**
+- [[Project Review|Итоговый анализ]]
+- [[Testing|Проверки]]
+- [[Known Issues|Ограничения]]
+- [[Requirements|Требования]]
+- [[Roadmap|Возможные следующие шаги]]
+- [[Agent Handoff|Передача проекта]]
 
-**Качество**
-- [[Testing]]
+**История и процесс**
+- [[Development Log|Журнал изменений]]
+- [[Architecture Decisions|Архитектурные решения]]
+- [[Wiki Workflow|Работа с Wiki]]
 
-**История**
-- [[Development Log]]
-- [[Architecture Decisions]]
-- [[Known Issues]]
-- [[Agent Handoff]]
-- [[Wiki Workflow]]
-
-**Игровая логика**
-- [[GL-01-City-Structure]]
-- [[GL-02-Core-Loop]]
-- [[Gameplay-Decision-Request]]
-- [[GL-03-State-Model]]
-- [[GL-04-NPC-Interaction]]
-- [[GL-05-Universal-Task-Logic]]
-- [[GL-06-Integration-Requirements]]
-- [[GL-07-Learning-Outcomes]]
-- [[GL-08-Acceptance-Tests]]
-- [[GL-09-Station-Template]]
-- [[GL-AUDIT-REPORT]]
-- [[GL-LEAD-HANDOFF]]
+**Архивные заметки**
+- [[GL-01-City-Structure|Ранний план: город]]
+- [[GL-02-Core-Loop|Ранний план: игровой цикл]]
+- [[GL-03-State-Model|Ранний план: состояние]]
+- [[GL-04-NPC-Interaction|Ранний план: NPC]]
+- [[GL-05-Universal-Task-Logic|Ранний план: задания]]
+- [[GL-06-Integration-Requirements|Ранний план: интеграция]]
+- [[GL-07-Learning-Outcomes|Ранний план: обучение]]
+- [[GL-08-Acceptance-Tests|Ранний план: приёмка]]
+- [[GL-09-Station-Template|Ранний план: станция]]
+- [[GL-AUDIT-REPORT|Архивный отчёт]]
+- [[GL-LEAD-HANDOFF|Архивная передача]]

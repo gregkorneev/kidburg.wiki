@@ -1,3 +1,5 @@
+> **Исторический проектный материал.** Страница создана на раннем этапе и не описывает фактическое состояние кода. Текущая реализация: [[Current Work]], [[Architecture]] и [[Professional Stations]]. Содержимое сохранено как архив требований/решений.
+
 # Gameplay & World Logic — сводка руководителю
 
 **Связанный Issue:** https://github.com/gregkorneev/kidburg/issues/9  
